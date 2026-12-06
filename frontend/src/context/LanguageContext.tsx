@@ -20,91 +20,91 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.projects': 'Proyek',
     'nav.whyUs': 'Keunggulan',
     'nav.contact': 'Kontak',
-    'nav.searchPlaceholder': 'Cari...',
+    'nav.searchPlaceholder': 'Cari proyek...',
     'nav.about.profile': 'Profil Perusahaan',
     'nav.about.whyUs': 'Keunggulan Kami',
-    'nav.about.clients': 'Klien & Testimoni',
+    'nav.about.clients': 'Klien & Ulasan',
     'nav.services.residential': 'Residensial & Vila',
     'nav.services.commercial': 'Komersial & Gedung',
     'nav.services.infrastructure': 'Infrastruktur Sipil',
     'nav.services.fabrication': 'Fabrikasi Baja',
-    'nav.projects.all': 'Semua Portofolio',
+    'nav.projects.all': 'Semua Proyek',
     'nav.projects.residential': 'Proyek Residensial',
     'nav.projects.commercial': 'Proyek Komersial',
     'nav.projects.industrial': 'Proyek Industri',
     'nav.projects.infrastructure': 'Proyek Infrastruktur',
 
     // Hero
-    'hero.tag1': 'ARSITEKTUR & DESAIN',
-    'hero.title1': 'Membangun Masa Depan Presisi & Berkualitas',
-    'hero.sub1': 'Solusi terintegrasi konstruksi arsitektur modern & residensial mewah dengan standar mutu internasional.',
-    'hero.cta1': 'Lihat Layanan Arsitektur',
+    'hero.tag1': 'ARSITEKTUR & BANGUNAN',
+    'hero.title1': 'Konstruksi Terencana dengan Standar Teknik Jelas',
+    'hero.sub1': 'Pembangunan rumah tinggal, vila, dan bangunan modern dari tahap gambar kerja hingga serah terima.',
+    'hero.cta1': 'Diskusikan Proyek',
 
-    'hero.tag2': 'PENGEMBANGAN KOMERSIAL',
-    'hero.title2': 'Konstruksi Megah Komersial & Perkantoran',
-    'hero.sub2': 'Pusat bisnis bernilai tinggi dengan standar keselamatan kerja, keandalan struktur, dan efisiensi waktu.',
-    'hero.cta2': 'Eksplorasi Proyek Komersial',
+    'hero.tag2': 'BANGUNAN KOMERSIAL',
+    'hero.title2': 'Pembangunan Gedung Komersial & Perkantoran',
+    'hero.sub2': 'Konstruksi gedung kantor, ritel, dan ruang usaha dengan perhitungan struktur matang serta jadwal terukur.',
+    'hero.cta2': 'Lihat Portofolio',
 
-    'hero.tag3': 'INFRASTRUKTUR INDUSTRI',
-    'hero.title3': 'Infrastruktur Vital & Fabrikasi Industri',
-    'hero.sub3': 'Pabrik, pergudangan logistik, dan infrastruktur strategis nasional berdaya tahan tinggi.',
-    'hero.cta3': 'Kapabilitas Industri Kami',
+    'hero.tag3': 'STRUKTUR BAJA & INDUSTRI',
+    'hero.title3': 'Konstruksi Baja, Pabrik & Infrastruktur Sipil',
+    'hero.sub3': 'Pengerjaan pabrik, gudang logistik, dan fasilitas publik dengan struktur baja dan beton bertulang.',
+    'hero.cta3': 'Hubungi Tim Kami',
 
     // About
     'about.heading': 'Tentang Kami',
     'about.title': 'Raya Konstruksi Jaya',
-    'about.f1.title': 'Presisi Arsitektur',
-    'about.f1.desc': 'Perencanaan matang dari gambar kerja hingga finishing.',
-    'about.f2.title': 'Tepat Waktu',
-    'about.f2.desc': 'Manajemen jadwal terukur dan laporan progres jelas.',
+    'about.f1.title': 'Perencanaan Matang',
+    'about.f1.desc': 'Setiap pekerjaan dimulai dari gambar kerja detail dan perhitungan struktur yang jelas.',
+    'about.f2.title': 'Jadwal Terukur',
+    'about.f2.desc': 'Progres lapangan dilaporkan berkala agar target serah terima tetap terjaga.',
     'about.f3.title': 'Standar Mutu & K3',
-    'about.f3.desc': 'Prioritas keselamatan kerja dan material teruji.',
-    'about.f4.title': 'Konstruksi Kokoh',
-    'about.f4.desc': 'Bangunan berdaya tahan tinggi untuk investasi jangka panjang.',
-    'about.cta': 'Jelajahi Layanan',
+    'about.f3.desc': 'Pengawasan keselamatan kerja di lokasi proyek dan penggunaan material sesuai spesifikasi.',
+    'about.f4.title': 'Struktur Kokoh',
+    'about.f4.desc': 'Dikerjakan oleh tim teknik sipil dan konstruksi baja berpengalaman untuk pemakaian jangka panjang.',
+    'about.cta': 'Lihat Bidang Layanan',
 
     // Why Us
-    'whyUs.badge': 'Keunggulan Kami',
-    'whyUs.title': 'Kenapa Memilih Kami?',
-    'whyUs.desc': 'Kami tidak sekadar menyusun beton dan besi. Kami merancang ruang hidup dan bisnis yang mengutamakan keamanan tinggi, presisi struktural, serta keselarasan estetika.',
+    'whyUs.badge': 'Keunggulan',
+    'whyUs.title': 'Cara Kerja Kami di Lapangan',
+    'whyUs.desc': 'Setiap proyek ditangani dengan perhitungan struktur yang jelas, pengawasan keselamatan kerja, dan laporan progres yang terbuka.',
 
     // Services
-    'services.badge': 'Ikhtisar Layanan',
+    'services.badge': 'Layanan',
     'services.title': 'Bidang Keahlian Kami',
-    'services.desc': 'Menyediakan layanan penuh mulai dari konsep perencanaan arsitektur, pelaksanaan konstruksi sipil, hingga tahap finishing interior.',
+    'services.desc': 'Melayani perencanaan arsitektur, perhitungan struktur, pekerjaan konstruksi baja, hingga pembangunan dan renovasi bangunan.',
     'services.btnConsult': 'Konsultasi Layanan',
 
     // Reviews & Clients
-    'reviews.badge': 'Testimoni Klien',
-    'reviews.title': 'Dipercaya Oleh Klien & Mitra Industri',
-    'reviews.desc': 'Pengalaman nyata para pemilik proyek dan mitra usaha yang bekerja sama dengan kami.',
+    'reviews.badge': 'Ulasan Klien',
+    'reviews.title': 'Pendapat Klien & Mitra Kerja',
+    'reviews.desc': 'Pengalaman langsung dari pemilik proyek dan perusahaan yang pernah bekerja sama dengan tim kami.',
     'reviews.btnWrite': 'Tulis Ulasan',
-    'reviews.trustedBy': 'Dipercaya Oleh Berbagai Perusahaan Terkemuka',
+    'reviews.trustedBy': 'Mitra & Klien yang Pernah Bekerja Sama',
     'reviews.filterAll': 'Semua',
-    'reviews.filterAllRating': 'Semua Rating',
-    'reviews.searchPlaceholder': 'Cari ulasan atau nama klien...',
-    'reviews.empty': 'Belum ada ulasan yang sesuai dengan filter pencarian.',
+    'reviews.filterAllRating': 'Semua',
+    'reviews.searchPlaceholder': 'Cari nama klien atau isi ulasan...',
+    'reviews.empty': 'Tidak ada ulasan yang cocok dengan filter saat ini.',
     'reviews.prev': 'Sebelumnya',
-    'reviews.next': 'Selanjutnya',
+    'reviews.next': 'Berikutnya',
     'reviews.page': 'Halaman',
 
     // Review Modal Form
     'modal.title': 'Tulis Ulasan Klien',
-    'modal.subtitle': 'Beri Tanggapan Anda',
-    'modal.desc': 'Ulasan Anda sangat berarti bagi pengembangan mutu layanan kami.',
+    'modal.subtitle': 'Ulasan Proyek',
+    'modal.desc': 'Bagikan penilaian Anda terhadap hasil pengerjaan dan komunikasi tim kami.',
     'modal.nameLabel': 'Nama Lengkap *',
-    'modal.companyLabel': 'Perusahaan / Afiliasi',
+    'modal.companyLabel': 'Perusahaan / Instansi',
     'modal.roleLabel': 'Jabatan / Peran',
     'modal.typeLabel': 'Jenis Proyek',
-    'modal.ratingLabel': 'Penilaian / Rating',
-    'modal.reviewLabel': 'Ulasan & Pengalaman Anda *',
-    'modal.submitBtn': 'Kirim Ulasan Sekarang',
+    'modal.ratingLabel': 'Rating',
+    'modal.reviewLabel': 'Isi Ulasan *',
+    'modal.submitBtn': 'Kirim Ulasan',
     'modal.submitting': 'Mengirim...',
 
     // Projects
-    'projects.badge': 'Portofolio Proyek',
-    'projects.title': 'Mahakarya Arsitektur',
-    'projects.desc': 'Eksplorasi portofolio karya arsitektur dan konstruksi presisi tinggi yang telah kami selesaikan di berbagai penjuru wilayah.',
+    'projects.badge': 'Portofolio',
+    'projects.title': 'Proyek yang Telah Dikerjakan',
+    'projects.desc': 'Daftar beberapa pekerjaan residensial, komersial, pabrik, gudang, dan infrastruktur sipil yang telah kami selesaikan.',
     'projects.filterAll': 'Semua',
     'projects.filterResidential': 'Residensial',
     'projects.filterCommercial': 'Komersial',
@@ -115,35 +115,35 @@ const translations: Record<Language, Record<string, string>> = {
     'projects.budget': 'Nilai Proyek',
     'projects.location': 'Lokasi',
     'projects.duration': 'Durasi',
-    'projects.inquire': 'Tanyakan Tentang Proyek Ini',
+    'projects.inquire': 'Tanyakan Proyek Serupa via WhatsApp',
     'projects.prev': 'Sebelumnya',
     'projects.next': 'Berikutnya',
 
     // Contact
-    'contact.badge': 'Hubungi Kami',
-    'contact.title': 'Siap Memulai Proyek Anda?',
-    'contact.desc': 'Konsultasikan konsep rancang bangun secara gratis bersama tim estimator ahli kami langsung di WhatsApp atau Email.',
-    'contact.btnWa': 'Mulai Konsultasi WhatsApp',
-    'contact.btnEmail': 'Kirim Penawaran Email',
+    'contact.badge': 'Kontak',
+    'contact.title': 'Punya Rencana Pembangunan?',
+    'contact.desc': 'Diskusikan kebutuhan gambar, estimasi anggaran, dan jadwal pengerjaan proyek Anda bersama tim estimator kami.',
+    'contact.btnWa': 'Hubungi via WhatsApp',
+    'contact.btnEmail': 'Kirim Email Penawaran',
 
     // Footer
-    'footer.companyDesc': 'Membangun impian Anda dengan fondasi yang kuat, presisi teknik sipil tingkat tinggi, dan kualitas tanpa kompromi.',
-    'footer.brandTagline': 'Membangun Keunggulan Mutu',
-    'footer.quickLinks': 'Tautan Cepat',
+    'footer.companyDesc': 'Kontraktor umum dan spesialis konstruksi baja yang mengutamakan kekuatan struktur, ketepatan jadwal, dan kerapian hasil kerja.',
+    'footer.brandTagline': 'Konstruksi & Struktur Baja',
+    'footer.quickLinks': 'Navigasi',
     'footer.ourOffice': 'Kantor & Kontak',
     'footer.mapTitle': 'Lokasi Kantor',
-    'footer.openMaps': 'Buka Peta ↗',
-    'footer.rights': 'Hak Cipta Dilindungi.',
+    'footer.openMaps': 'Buka di Maps',
+    'footer.rights': 'Seluruh hak cipta dilindungi.',
 
     // Consultation Modal
     'consult.title': 'Konsultasi Layanan',
-    'consult.subtitle': 'Pilih metode untuk menghubungi tim kami',
+    'consult.subtitle': 'Pilih saluran komunikasi yang paling nyaman untuk Anda.',
     'consult.forService': 'Layanan:',
     'consult.viaWa': 'Chat WhatsApp',
     'consult.viaEmail': 'Kirim Email',
-    'consult.waTemplate': 'Halo {company}, saya tertarik dengan layanan *{service}*. Saya ingin berkonsultasi mengenai kebutuhan proyek saya. Bisakah kita berdiskusi lebih lanjut?',
+    'consult.waTemplate': 'Halo {company}, saya ingin berkonsultasi mengenai layanan *{service}* untuk kebutuhan proyek saya.',
     'consult.emailSubject': 'Konsultasi Layanan {service} - {company}',
-    'consult.emailBody': 'Yth. Tim {company},\n\nSaya tertarik dengan layanan {service} yang ditawarkan.\nSaya ingin berkonsultasi mengenai kebutuhan proyek saya sebagai berikut:\n\n- Jenis Proyek: \n- Lokasi: \n- Estimasi Anggaran: \n- Timeline: \n\nMohon informasi lebih lanjut mengenai layanan ini.\n\nTerima kasih.',
+    'consult.emailBody': 'Halo Tim {company},\n\nSaya tertarik dengan layanan {service} dan ingin berkonsultasi mengenai rencana proyek saya:\n\n- Jenis Proyek: \n- Lokasi: \n- Perkiraan Anggaran: \n- Target Waktu: \n\nMohon informasi lebih lanjut. Terima kasih.',
 
     // Floating Widget
     'widget.wa': 'WhatsApp',
@@ -152,142 +152,193 @@ const translations: Record<Language, Record<string, string>> = {
   },
   EN: {
     // Navbar
-    'nav.brandSubtitle': 'Engineering & Build',
-    'nav.about': 'About Us',
+    'nav.brandSubtitle': 'Civil & Steel Construction',
+    'nav.about': 'About',
     'nav.services': 'Services',
     'nav.projects': 'Projects',
-    'nav.whyUs': 'Why Us',
+    'nav.whyUs': 'Strengths',
     'nav.contact': 'Contact',
-    'nav.searchPlaceholder': 'Search...',
+    'nav.searchPlaceholder': 'Search projects...',
     'nav.about.profile': 'Company Profile',
-    'nav.about.whyUs': 'Our Strengths',
+    'nav.about.whyUs': 'How We Work',
     'nav.about.clients': 'Clients & Reviews',
     'nav.services.residential': 'Residential & Villas',
     'nav.services.commercial': 'Commercial Buildings',
     'nav.services.infrastructure': 'Civil Infrastructure',
     'nav.services.fabrication': 'Steel Fabrication',
-    'nav.projects.all': 'All Portfolio',
-    'nav.projects.residential': 'Residential Projects',
-    'nav.projects.commercial': 'Commercial Projects',
-    'nav.projects.industrial': 'Industrial Projects',
-    'nav.projects.infrastructure': 'Infrastructure Projects',
+    'nav.projects.all': 'All Projects',
+    'nav.projects.residential': 'Residential',
+    'nav.projects.commercial': 'Commercial',
+    'nav.projects.industrial': 'Industrial',
+    'nav.projects.infrastructure': 'Infrastructure',
 
     // Hero
-    'hero.tag1': 'ARCHITECTURE & DESIGN',
-    'hero.title1': 'Engineering the Future with Precision & Quality',
-    'hero.sub1': 'Integrated modern architecture and luxury residential construction solutions built to international standards.',
-    'hero.cta1': 'Explore Architecture',
+    'hero.tag1': 'ARCHITECTURE & BUILD',
+    'hero.title1': 'Structured Construction Built to Engineering Standards',
+    'hero.sub1': 'Residential homes, villas, and modern buildings delivered from working drawings through handover.',
+    'hero.cta1': 'Discuss Your Project',
 
-    'hero.tag2': 'COMMERCIAL DEVELOPMENT',
-    'hero.title2': 'Majestic Commercial & Corporate Development',
-    'hero.sub2': 'High-value business hubs engineered with uncompromising safety, structural reliability, and timeline efficiency.',
-    'hero.cta2': 'Explore Commercial Projects',
+    'hero.tag2': 'COMMERCIAL CONSTRUCTION',
+    'hero.title2': 'Commercial Buildings & Office Construction',
+    'hero.sub2': 'Offices, retail spaces, and commercial facilities built with sound structural work and clear timelines.',
+    'hero.cta2': 'View Portfolio',
 
-    'hero.tag3': 'INDUSTRIAL INFRASTRUCTURE',
-    'hero.title3': 'Vital Infrastructure & Industrial Works',
-    'hero.sub3': 'Industrial factories, logistics hubs, and strategic national infrastructure built to endure generations.',
-    'hero.cta3': 'Our Industrial Capabilities',
+    'hero.tag3': 'STEEL & INDUSTRIAL WORKS',
+    'hero.title3': 'Steel Structures, Factories & Civil Works',
+    'hero.sub3': 'Factories, logistics warehouses, and civil infrastructure built with structural steel and reinforced concrete.',
+    'hero.cta3': 'Contact Our Team',
 
     // About
     'about.heading': 'About Us',
     'about.title': 'Raya Konstruksi Jaya',
-    'about.f1.title': 'Architectural Precision',
-    'about.f1.desc': 'Integrated planning from blueprint to final structure.',
-    'about.f2.title': 'On-Schedule Delivery',
-    'about.f2.desc': 'Disciplined timeline control with transparent reporting.',
-    'about.f3.title': 'Safety & K3 Standard',
-    'about.f3.desc': 'Certified workplace safety across every project site.',
-    'about.f4.title': 'Long-Term Value',
-    'about.f4.desc': 'Built with structural reliability across generations.',
-    'about.cta': 'Explore Services',
+    'about.f1.title': 'Detailed Planning',
+    'about.f1.desc': 'Every project starts with clear working drawings and thorough structural calculations.',
+    'about.f2.title': 'Reliable Scheduling',
+    'about.f2.desc': 'Regular site progress reports keep milestones transparent through final handover.',
+    'about.f3.title': 'Quality & K3 Safety',
+    'about.f3.desc': 'Strict on-site safety supervision and materials verified against project specifications.',
+    'about.f4.title': 'Solid Structures',
+    'about.f4.desc': 'Executed by experienced civil and steel construction teams for long-term durability.',
+    'about.cta': 'View Our Services',
 
     // Why Us
-    'whyUs.badge': 'Our Strengths',
-    'whyUs.title': 'Why Choose Us?',
-    'whyUs.desc': 'We do not simply assemble concrete and steel. We create livable, sustainable spaces that balance structural resilience, rigorous safety, and architectural elegance.',
+    'whyUs.badge': 'Strengths',
+    'whyUs.title': 'How We Work On Site',
+    'whyUs.desc': 'Every project is backed by structural planning, consistent workplace safety supervision, and open progress reporting.',
 
     // Services
-    'services.badge': 'Services Overview',
-    'services.title': 'Our Areas of Expertise',
-    'services.desc': 'Providing comprehensive construction services from architectural conception and civil engineering to interior fit-out.',
-    'services.btnConsult': 'Consultation',
+    'services.badge': 'Services',
+    'services.title': 'Areas of Expertise',
+    'services.desc': 'Covering architectural planning, structural calculation, steel construction, general building, and renovation works.',
+    'services.btnConsult': 'Consult on Service',
 
     // Reviews & Clients
-    'reviews.badge': 'Client Testimonials',
-    'reviews.title': 'Trusted By Clients & Industry Partners',
-    'reviews.desc': 'Real feedback from project owners and corporate partners who trust our construction standards.',
+    'reviews.badge': 'Client Reviews',
+    'reviews.title': 'What Clients & Partners Say',
+    'reviews.desc': 'Direct feedback from project owners and companies who have worked with our construction team.',
     'reviews.btnWrite': 'Write a Review',
-    'reviews.trustedBy': 'Trusted By Leading Enterprises',
+    'reviews.trustedBy': 'Clients & Partners We Have Worked With',
     'reviews.filterAll': 'All',
-    'reviews.filterAllRating': 'All Ratings',
-    'reviews.searchPlaceholder': 'Search reviews or client name...',
-    'reviews.empty': 'No reviews match your filter criteria.',
+    'reviews.filterAllRating': 'All',
+    'reviews.searchPlaceholder': 'Search client name or review...',
+    'reviews.empty': 'No reviews match the selected filters.',
     'reviews.prev': 'Previous',
     'reviews.next': 'Next',
     'reviews.page': 'Page',
 
     // Review Modal Form
-    'modal.title': 'Client Feedback Review',
-    'modal.subtitle': 'Share Your Feedback',
-    'modal.desc': 'Your input helps uphold and elevate our construction service quality.',
+    'modal.title': 'Write a Client Review',
+    'modal.subtitle': 'Project Feedback',
+    'modal.desc': 'Share your experience working with our engineering and site teams.',
     'modal.nameLabel': 'Full Name *',
-    'modal.companyLabel': 'Company / Affiliation',
+    'modal.companyLabel': 'Company / Organization',
     'modal.roleLabel': 'Role / Title',
-    'modal.typeLabel': 'Project Category',
-    'modal.ratingLabel': 'Project Rating',
-    'modal.reviewLabel': 'Your Review & Experience *',
-    'modal.submitBtn': 'Submit Review Now',
+    'modal.typeLabel': 'Project Type',
+    'modal.ratingLabel': 'Rating',
+    'modal.reviewLabel': 'Your Review *',
+    'modal.submitBtn': 'Submit Review',
     'modal.submitting': 'Submitting...',
 
     // Projects
-    'projects.badge': 'Portfolio Projects',
-    'projects.title': 'Architectural Masterpieces',
-    'projects.desc': 'Explore our portfolio of high-precision architectural and civil construction achievements nationwide.',
+    'projects.badge': 'Portfolio',
+    'projects.title': 'Completed Projects',
+    'projects.desc': 'Selected residential, commercial, factory, warehouse, and civil infrastructure projects completed by our team.',
     'projects.filterAll': 'All',
     'projects.filterResidential': 'Residential',
     'projects.filterCommercial': 'Commercial',
     'projects.filterIndustrial': 'Industrial',
     'projects.filterInfrastructure': 'Infrastructure',
-    'projects.detailsHeader': 'Project Details',
+    'projects.detailsHeader': 'Project Overview',
     'projects.client': 'Client',
     'projects.budget': 'Project Value',
     'projects.location': 'Location',
     'projects.duration': 'Duration',
-    'projects.inquire': 'Inquire About This Project',
+    'projects.inquire': 'Inquire Similar Project on WhatsApp',
     'projects.prev': 'Previous',
     'projects.next': 'Next',
 
     // Contact
-    'contact.badge': 'Get In Touch',
-    'contact.title': 'Ready to Start Your Project?',
-    'contact.desc': 'Discuss your construction and design ideas with our seasoned estimator engineers directly on WhatsApp or Email.',
-    'contact.btnWa': 'Start WhatsApp Consultation',
+    'contact.badge': 'Contact',
+    'contact.title': 'Planning a Construction Project?',
+    'contact.desc': 'Discuss drawings, budget estimates, and construction schedules directly with our estimator team.',
+    'contact.btnWa': 'Chat on WhatsApp',
     'contact.btnEmail': 'Send Inquiry Email',
 
     // Footer
-    'footer.companyDesc': 'Building your visions with solid foundations, high-precision engineering, and uncompromised quality.',
-    'footer.brandTagline': 'Building Excellence',
-    'footer.quickLinks': 'Quick Links',
+    'footer.companyDesc': 'General contractor and steel construction specialist focused on structural strength, clear scheduling, and clean workmanship.',
+    'footer.brandTagline': 'General & Steel Construction',
+    'footer.quickLinks': 'Navigation',
     'footer.ourOffice': 'Office & Contact',
     'footer.mapTitle': 'Office Location',
-    'footer.openMaps': 'Open Maps ↗',
-    'footer.rights': 'All Rights Reserved.',
+    'footer.openMaps': 'Open in Maps',
+    'footer.rights': 'All rights reserved.',
 
     // Consultation Modal
     'consult.title': 'Service Consultation',
-    'consult.subtitle': 'Choose how to contact our team',
+    'consult.subtitle': 'Choose how you would like to reach our team.',
     'consult.forService': 'Service:',
     'consult.viaWa': 'WhatsApp Chat',
     'consult.viaEmail': 'Send Email',
-    'consult.waTemplate': 'Hello {company}, I am interested in your *{service}* service. I would like to consult regarding my project needs. Could we discuss further?',
-    'consult.emailSubject': '{service} Service Consultation - {company}',
-    'consult.emailBody': 'Dear {company} Team,\n\nI am interested in the {service} service offered.\nI would like to consult regarding my project needs as follows:\n\n- Project Type: \n- Location: \n- Estimated Budget: \n- Timeline: \n\nPlease provide more information about this service.\n\nThank you.',
+    'consult.waTemplate': 'Hello {company}, I would like to discuss your *{service}* service for my upcoming project.',
+    'consult.emailSubject': '{service} Consultation - {company}',
+    'consult.emailBody': 'Hello {company} Team,\n\nI am interested in your {service} service and would like to discuss my project:\n\n- Project Type: \n- Location: \n- Estimated Budget: \n- Target Timeline: \n\nPlease let me know the next steps. Thank you.',
 
     // Floating Widget
-    'widget.wa': 'WhatsApp Chat',
-    'widget.instagram': 'Official Instagram',
-    'widget.tiktok': 'Official TikTok'
+    'widget.wa': 'WhatsApp',
+    'widget.instagram': 'Instagram',
+    'widget.tiktok': 'TikTok'
   }
+};
+
+// Known legacy AI-template default strings stored in older DB entries so they gracefully map to cleaner curated copy
+const LEGACY_SLOP_DEFAULTS: Record<string, string[]> = {
+  'hero.title1': [
+    'Membangun Masa Depan Presisi & berkualitas',
+    'Membangun Masa Depan Presisi & Berkualitas'
+  ],
+  'hero.sub1': [
+    'Solusi terintegrasi konstruksi arsitektur modern & residensial mewah dengan standar mutu internasional.',
+    'Solusi terintegrasi konstruksi arsitektur modern & residensial mewah.'
+  ],
+  'hero.title2': [
+    'Konstruksi Megah Komersial & Perkantoran'
+  ],
+  'hero.sub2': [
+    'Pusat bisnis bernilai tinggi dengan standar keselamatan kerja, keandalan struktur, dan efisiensi waktu.',
+    'Pusat bisnis bernilai tinggi dengan standar keselamatan & mutu terbaik.'
+  ],
+  'hero.title3': [
+    'Infrastruktur Vital & Fabrikasi Industri'
+  ],
+  'hero.sub3': [
+    'Pabrik, pergudangan logistik, dan infrastruktur strategis nasional berdaya tahan tinggi.',
+    'Pabrik, pergudangan logistik, dan infrastruktur strategis nasional.'
+  ],
+  'about.title': [
+    'Raya Konstruksi'
+  ],
+  'whyUs.desc': [
+    'Kami tidak sekadar menyusun beton dan besi. Kami merancang ruang hidup dan bisnis yang mengutamakan keamanan tinggi, presisi struktural, serta keselarasan estetika.'
+  ],
+  'services.desc': [
+    'Menyediakan layanan penuh mulai dari konsep perencanaan arsitektur,Perhitungan Struktur, Pekerjaan konstruksi Baja'
+  ],
+  'projects.title': [
+    'Mahakarya Arsitektur'
+  ],
+  'projects.desc': [
+    'Eksplorasi portofolio karya arsitektur dan konstruksi presisi tinggi yang telah kami selesaikan di berbagai penjuru wilayah.'
+  ],
+  'reviews.desc': [
+    'Dipercaya oleh perusahaan-perusahaan terkemuka di berbagai sektor industri di Indonesia.'
+  ],
+  'contact.desc': [
+    'Konsultasikan konsep rancang bangun secara gratis bersama tim estimator ahli kami langsung di WhatsApp.',
+    'Konsultasikan konsep rancang bangun secara gratis bersama tim estimator ahli kami langsung di WhatsApp atau Email.'
+  ],
+  'footer.brandTagline': [
+    'Membangun Keunggulan Mutu'
+  ]
 };
 
 const LanguageContext = createContext<LanguageContextType>({
@@ -417,6 +468,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const idDefault = translations['ID'][fallbackKey];
     if (idDefault && trimmed.toLowerCase() === idDefault.toLowerCase()) {
+      return t(fallbackKey);
+    }
+
+    const legacyMatches = LEGACY_SLOP_DEFAULTS[fallbackKey];
+    if (legacyMatches && legacyMatches.some(item => item.toLowerCase() === trimmed.toLowerCase())) {
       return t(fallbackKey);
     }
 

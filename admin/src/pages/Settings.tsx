@@ -285,7 +285,7 @@ const VideoField = ({
 
       {tips && (
         <p className="text-xs text-slate-500 leading-relaxed">
-          💡 <strong>Tips:</strong> {tips}
+          <strong>Catatan:</strong> {tips}
         </p>
       )}
     </div>
@@ -405,27 +405,27 @@ const Settings = () => {
             {/* Slide 1 */}
             <div className="p-4 sm:p-5 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-3.5">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100/70 px-2.5 py-1 rounded-md">Slide 1</span>
-              <Field label="Tagline Label Atas (Badge)" value={settings.heroTag1} onChange={(v: string) => set('heroTag1', v)} placeholder="ARSITEKTUR & DESAIN" />
-              <Field label="Judul Utama Slide 1" value={settings.heroTitle} onChange={(v: string) => set('heroTitle', v)} placeholder="Membangun Masa Depan Presisi & Berkualitas" />
-              <Field label="Deskripsi / Sub-judul Slide 1" value={settings.heroDesc} onChange={(v: string) => set('heroDesc', v)} placeholder="Deskripsi singkat slide 1..." multiline />
+              <Field label="Tagline Label Atas" value={settings.heroTag1} onChange={(v: string) => set('heroTag1', v)} placeholder="ARSITEKTUR & BANGUNAN" />
+              <Field label="Judul Utama Slide 1" value={settings.heroTitle} onChange={(v: string) => set('heroTitle', v)} placeholder="Konstruksi Terencana dengan Standar Teknik Jelas" />
+              <Field label="Deskripsi / Sub-judul Slide 1" value={settings.heroDesc} onChange={(v: string) => set('heroDesc', v)} placeholder="Pembangunan rumah tinggal, vila, dan bangunan modern dari tahap gambar kerja hingga serah terima." multiline />
               <ImageField label="Foto Background Slide 1" value={settings.heroImage} fieldKey="heroImage" onChange={set} />
             </div>
 
             {/* Slide 2 */}
             <div className="p-4 sm:p-5 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-3.5">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100/70 px-2.5 py-1 rounded-md">Slide 2</span>
-              <Field label="Tagline Label Atas (Badge)" value={settings.heroTag2} onChange={(v: string) => set('heroTag2', v)} placeholder="PENGEMBANGAN KOMERSIAL" />
-              <Field label="Judul Utama Slide 2" value={settings.heroTitle2} onChange={(v: string) => set('heroTitle2', v)} placeholder="Konstruksi Megah Komersial & Perkantoran" />
-              <Field label="Deskripsi / Sub-judul Slide 2" value={settings.heroDesc2} onChange={(v: string) => set('heroDesc2', v)} placeholder="Deskripsi singkat slide 2..." multiline />
+              <Field label="Tagline Label Atas" value={settings.heroTag2} onChange={(v: string) => set('heroTag2', v)} placeholder="BANGUNAN KOMERSIAL" />
+              <Field label="Judul Utama Slide 2" value={settings.heroTitle2} onChange={(v: string) => set('heroTitle2', v)} placeholder="Pembangunan Gedung Komersial & Perkantoran" />
+              <Field label="Deskripsi / Sub-judul Slide 2" value={settings.heroDesc2} onChange={(v: string) => set('heroDesc2', v)} placeholder="Konstruksi gedung kantor, ritel, dan ruang usaha dengan perhitungan struktur matang serta jadwal terukur." multiline />
               <ImageField label="Foto Background Slide 2" value={settings.heroImage2} fieldKey="heroImage2" onChange={set} />
             </div>
 
             {/* Slide 3 */}
             <div className="p-4 sm:p-5 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-3.5">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-100/70 px-2.5 py-1 rounded-md">Slide 3</span>
-              <Field label="Tagline Label Atas (Badge)" value={settings.heroTag3} onChange={(v: string) => set('heroTag3', v)} placeholder="INFRASTRUKTUR INDUSTRI" />
-              <Field label="Judul Utama Slide 3" value={settings.heroTitle3} onChange={(v: string) => set('heroTitle3', v)} placeholder="Infrastruktur Vital & Fabrikasi Industri" />
-              <Field label="Deskripsi / Sub-judul Slide 3" value={settings.heroDesc3} onChange={(v: string) => set('heroDesc3', v)} placeholder="Deskripsi singkat slide 3..." multiline />
+              <Field label="Tagline Label Atas" value={settings.heroTag3} onChange={(v: string) => set('heroTag3', v)} placeholder="STRUKTUR BAJA & INDUSTRI" />
+              <Field label="Judul Utama Slide 3" value={settings.heroTitle3} onChange={(v: string) => set('heroTitle3', v)} placeholder="Konstruksi Baja, Pabrik & Infrastruktur Sipil" />
+              <Field label="Deskripsi / Sub-judul Slide 3" value={settings.heroDesc3} onChange={(v: string) => set('heroDesc3', v)} placeholder="Pengerjaan pabrik, gudang logistik, dan fasilitas publik dengan struktur baja dan beton bertulang." multiline />
               <ImageField label="Foto Background Slide 3" value={settings.heroImage3} fieldKey="heroImage3" onChange={set} />
             </div>
           </div>
@@ -462,30 +462,30 @@ const Settings = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2.5">
                   <span className="text-[11px] font-bold text-blue-600 uppercase">Poin 1</span>
-                  <Field label="Judul Poin 1" value={settings.aboutFeature1Title} onChange={(v: string) => set('aboutFeature1Title', v)} placeholder="Presisi Arsitektur" />
-                  <Field label="Deskripsi Poin 1" value={settings.aboutFeature1Desc} onChange={(v: string) => set('aboutFeature1Desc', v)} placeholder="Perencanaan matang dari gambar kerja hingga finishing." multiline />
+                  <Field label="Judul Poin 1" value={settings.aboutFeature1Title} onChange={(v: string) => set('aboutFeature1Title', v)} placeholder="Perencanaan Matang" />
+                  <Field label="Deskripsi Poin 1" value={settings.aboutFeature1Desc} onChange={(v: string) => set('aboutFeature1Desc', v)} placeholder="Setiap pekerjaan dimulai dari gambar kerja detail dan perhitungan struktur yang jelas." multiline />
                 </div>
 
                 <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2.5">
                   <span className="text-[11px] font-bold text-blue-600 uppercase">Poin 2</span>
-                  <Field label="Judul Poin 2" value={settings.aboutFeature2Title} onChange={(v: string) => set('aboutFeature2Title', v)} placeholder="Tepat Waktu" />
-                  <Field label="Deskripsi Poin 2" value={settings.aboutFeature2Desc} onChange={(v: string) => set('aboutFeature2Desc', v)} placeholder="Manajemen jadwal terukur dan laporan progres jelas." multiline />
+                  <Field label="Judul Poin 2" value={settings.aboutFeature2Title} onChange={(v: string) => set('aboutFeature2Title', v)} placeholder="Jadwal Terukur" />
+                  <Field label="Deskripsi Poin 2" value={settings.aboutFeature2Desc} onChange={(v: string) => set('aboutFeature2Desc', v)} placeholder="Progres lapangan dilaporkan berkala agar target serah terima tetap terjaga." multiline />
                 </div>
 
                 <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2.5">
                   <span className="text-[11px] font-bold text-blue-600 uppercase">Poin 3</span>
                   <Field label="Judul Poin 3" value={settings.aboutFeature3Title} onChange={(v: string) => set('aboutFeature3Title', v)} placeholder="Standar Mutu & K3" />
-                  <Field label="Deskripsi Poin 3" value={settings.aboutFeature3Desc} onChange={(v: string) => set('aboutFeature3Desc', v)} placeholder="Prioritas keselamatan kerja dan material teruji." multiline />
+                  <Field label="Deskripsi Poin 3" value={settings.aboutFeature3Desc} onChange={(v: string) => set('aboutFeature3Desc', v)} placeholder="Pengawasan keselamatan kerja di lokasi proyek dan penggunaan material sesuai spesifikasi." multiline />
                 </div>
 
                 <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2.5">
                   <span className="text-[11px] font-bold text-blue-600 uppercase">Poin 4</span>
-                  <Field label="Judul Poin 4" value={settings.aboutFeature4Title} onChange={(v: string) => set('aboutFeature4Title', v)} placeholder="Konstruksi Kokoh" />
-                  <Field label="Deskripsi Poin 4" value={settings.aboutFeature4Desc} onChange={(v: string) => set('aboutFeature4Desc', v)} placeholder="Bangunan berdaya tahan tinggi untuk investasi jangka panjang." multiline />
+                  <Field label="Judul Poin 4" value={settings.aboutFeature4Title} onChange={(v: string) => set('aboutFeature4Title', v)} placeholder="Struktur Kokoh" />
+                  <Field label="Deskripsi Poin 4" value={settings.aboutFeature4Desc} onChange={(v: string) => set('aboutFeature4Desc', v)} placeholder="Dikerjakan oleh tim teknik sipil dan konstruksi baja berpengalaman untuk pemakaian jangka panjang." multiline />
                 </div>
               </div>
 
-              <Field label="Teks Tombol CTA Tentang Kami (Mengarah ke Layanan)" value={settings.aboutCtaText} onChange={(v: string) => set('aboutCtaText', v)} placeholder="Jelajahi Layanan" />
+              <Field label="Teks Tombol CTA Tentang Kami (Mengarah ke Layanan)" value={settings.aboutCtaText} onChange={(v: string) => set('aboutCtaText', v)} placeholder="Lihat Bidang Layanan" />
             </div>
           </div>
         </Section>
@@ -494,28 +494,28 @@ const Settings = () => {
         <Section title="3. Judul & Deskripsi Bagian Lain (Headings)">
           <div className="space-y-4">
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-              <span className="text-xs font-bold text-slate-600 uppercase">Kenapa Memilih Kami (Why Us)</span>
-              <Field label="Judul Section" value={settings.whyTitle} onChange={(v: string) => set('whyTitle', v)} placeholder="Kenapa Memilih Kami?" />
-              <Field label="Deskripsi Section" value={settings.whyDesc} onChange={(v: string) => set('whyDesc', v)} multiline />
+              <span className="text-xs font-bold text-slate-600 uppercase">Kenapa Memilih Kami (Keunggulan)</span>
+              <Field label="Judul Section" value={settings.whyTitle} onChange={(v: string) => set('whyTitle', v)} placeholder="Cara Kerja Kami di Lapangan" />
+              <Field label="Deskripsi Section" value={settings.whyDesc} onChange={(v: string) => set('whyDesc', v)} placeholder="Setiap proyek ditangani dengan perhitungan struktur yang jelas, pengawasan keselamatan kerja, dan laporan progres yang terbuka." multiline />
             </div>
 
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
               <span className="text-xs font-bold text-slate-600 uppercase">Bidang Keahlian / Layanan</span>
               <Field label="Judul Section" value={settings.servicesTitle} onChange={(v: string) => set('servicesTitle', v)} placeholder="Bidang Keahlian Kami" />
-              <Field label="Deskripsi Section" value={settings.servicesDesc} onChange={(v: string) => set('servicesDesc', v)} multiline />
+              <Field label="Deskripsi Section" value={settings.servicesDesc} onChange={(v: string) => set('servicesDesc', v)} placeholder="Melayani perencanaan arsitektur, perhitungan struktur, pekerjaan konstruksi baja, hingga pembangunan dan renovasi bangunan." multiline />
             </div>
 
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
               <span className="text-xs font-bold text-slate-600 uppercase">Portofolio Proyek</span>
-              <Field label="Judul Section" value={settings.projectsTitle} onChange={(v: string) => set('projectsTitle', v)} placeholder="Mahakarya Arsitektur" />
-              <Field label="Deskripsi Section" value={settings.projectsDesc} onChange={(v: string) => set('projectsDesc', v)} placeholder="Eksplorasi portofolio karya arsitektur dan konstruksi presisi tinggi yang telah kami selesaikan." multiline />
+              <Field label="Judul Section" value={settings.projectsTitle} onChange={(v: string) => set('projectsTitle', v)} placeholder="Proyek yang Telah Dikerjakan" />
+              <Field label="Deskripsi Section" value={settings.projectsDesc} onChange={(v: string) => set('projectsDesc', v)} placeholder="Daftar beberapa pekerjaan residensial, komersial, pabrik, gudang, dan infrastruktur sipil yang telah kami selesaikan." multiline />
             </div>
 
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
               <span className="text-xs font-bold text-slate-600 uppercase">Ulasan Klien & Mitra</span>
-              <Field label="Judul Utama Ulasan" value={settings.clientsTitle} onChange={(v: string) => set('clientsTitle', v)} placeholder="Dipercaya Oleh Klien & Mitra Industri" />
-              <Field label="Deskripsi Section Ulasan" value={settings.clientsDesc} onChange={(v: string) => set('clientsDesc', v)} placeholder="Pengalaman nyata para pemilik proyek dan mitra usaha yang bekerja sama dengan kami." multiline />
-              <Field label="Label Baris Logo Perusahaan Mitra" value={settings.clientsTickerTitle} onChange={(v: string) => set('clientsTickerTitle', v)} placeholder="Dipercaya Oleh Berbagai Perusahaan Terkemuka:" />
+              <Field label="Judul Utama Ulasan" value={settings.clientsTitle} onChange={(v: string) => set('clientsTitle', v)} placeholder="Pendapat Klien & Mitra Kerja" />
+              <Field label="Deskripsi Section Ulasan" value={settings.clientsDesc} onChange={(v: string) => set('clientsDesc', v)} placeholder="Pengalaman langsung dari pemilik proyek dan perusahaan yang pernah bekerja sama dengan tim kami." multiline />
+              <Field label="Label Baris Logo Perusahaan Mitra" value={settings.clientsTickerTitle} onChange={(v: string) => set('clientsTickerTitle', v)} placeholder="Mitra & Klien yang Pernah Bekerja Sama" />
             </div>
           </div>
         </Section>
@@ -611,20 +611,20 @@ const Settings = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Field label="Judul Kontak" value={settings.contactTitle} onChange={(v: string) => set('contactTitle', v)} placeholder="Siap Memulai Proyek Anda?" />
+              <Field label="Judul Kontak" value={settings.contactTitle} onChange={(v: string) => set('contactTitle', v)} placeholder="Punya Rencana Pembangunan?" />
               <Field label="Nama Resmi Perusahaan" value={settings.companyName} onChange={(v: string) => set('companyName', v)} placeholder="Raya Konstruksi Jaya" />
             </div>
-            <Field label="Deskripsi Kontak" value={settings.contactDesc} onChange={(v: string) => set('contactDesc', v)} multiline />
+            <Field label="Deskripsi Kontak" value={settings.contactDesc} onChange={(v: string) => set('contactDesc', v)} placeholder="Diskusikan kebutuhan gambar, estimasi anggaran, dan jadwal pengerjaan proyek Anda bersama tim estimator kami." multiline />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <Field label="Nomor WhatsApp Resmi (tanpa +)" value={settings.whatsappNumber} onChange={(v: string) => set('whatsappNumber', v)} placeholder="6281234567890" type="tel" />
               <Field label="Alamat Email Resmi" value={settings.emailAddress} onChange={(v: string) => set('emailAddress', v)} placeholder="contact@rayakonstruksi.com" type="email" />
-              <Field label="Akun Instagram (tanpa @)" value={settings.instagram} onChange={(v: string) => set('instagram', v)} placeholder="rayakonstruksijaya" />
+              <Field label="Akun Instagram (tanpa @)" value={settings.instagram} onChange={(v: string) => set('instagram', v)} placeholder="pt.rayakonstruksijaya" />
               <Field label="Akun TikTok (tanpa @)" value={settings.tiktok} onChange={(v: string) => set('tiktok', v)} placeholder="rayakonstruksijaya" />
-              <Field label="Slogan / Brand Tagline (Footer)" value={settings.brandTagline} onChange={(v: string) => set('brandTagline', v)} placeholder="Membangun Keunggulan Mutu" />
+              <Field label="Slogan / Brand Tagline (Footer)" value={settings.brandTagline} onChange={(v: string) => set('brandTagline', v)} placeholder="Konstruksi & Struktur Baja" />
               <Field label="Alamat Kantor Pusat" value={settings.companyAddress} onChange={(v: string) => set('companyAddress', v)} placeholder="Surakarta, Jawa Tengah, Indonesia" />
               <Field label="Link Google Maps (Buka Peta)" value={settings.mapsUrl} onChange={(v: string) => set('mapsUrl', v)} placeholder="https://maps.app.goo.gl/RZbeLE6SmbqKgyN78" />
-              <Field label="Link Embed Google Maps (Iframe)" value={settings.mapsEmbedUrl} onChange={(v: string) => set('mapsEmbedUrl', v)} placeholder="https://maps.google.com/maps?q=-7.5017637,111.0782002+(Raya+Konstruksi)&t=&z=16&ie=UTF8&iwloc=&output=embed" />
+              <Field label="Link Embed Google Maps (Iframe)" value={settings.mapsEmbedUrl} onChange={(v: string) => set('mapsEmbedUrl', v)} placeholder="https://maps.google.com/maps?q=-7.5017637,111.0782002+(Raya+Konstruksi+Jaya)&t=&z=16&ie=UTF8&iwloc=&output=embed" />
             </div>
           </div>
         </Section>

@@ -102,7 +102,7 @@ const Reasons = () => {
                 value={formData.title || ''}
                 onChange={e => setFormData({ ...formData, title: e.target.value })}
                 className="border border-slate-300 px-3 py-2.5 rounded-xl w-full text-sm outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Misal: Keunggulan Arsitektur"
+                placeholder="Misal: Struktur & Detail Terukur"
               />
             </div>
             <div className="sm:col-span-2">

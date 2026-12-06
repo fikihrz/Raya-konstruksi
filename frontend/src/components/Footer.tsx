@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FiMapPin, FiPhone, FiMail, FiClock } from 'react-icons/fi';
+import { FiMapPin, FiPhone, FiMail, FiClock, FiArrowUpRight } from 'react-icons/fi';
 import { FaInstagram, FaTiktok } from 'react-icons/fa';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -34,48 +34,42 @@ const Footer = () => {
     return `https://www.tiktok.com/@${cleanHandle}`;
   };
 
-  const getInstagramHandle = () => {
-    if (!settings.instagram) return '@rayakonstruksi';
-    if (settings.instagram.startsWith('http')) {
-      const parts = settings.instagram.split('/').filter(Boolean);
-      return '@' + parts[parts.length - 1];
-    }
-    return settings.instagram.startsWith('@') ? settings.instagram : `@${settings.instagram}`;
-  };
-
   return (
-    <footer className="bg-slate-950 text-white pt-16 pb-12 border-t border-slate-900">
-      <div className="container mx-auto px-6 max-w-7xl space-y-12">
+    <footer className="bg-[#070C18] text-white pt-16 pb-10 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          
-          {/* Column 1: Logo & Slogan (4 cols) */}
+          {/* Column 1: Brand */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 sm:h-12 w-auto flex items-center justify-center flex-shrink-0">
-                <img 
-                  src="/Profil.png" 
-                  alt="Raya Konstruksi Jaya Logo" 
-                  className="h-full w-auto max-w-[120px] object-contain"
+              <div className="h-10 w-auto flex items-center justify-center flex-shrink-0">
+                <img
+                  src="/Profil.png"
+                  alt="Raya Konstruksi Jaya Logo"
+                  className="h-full w-auto max-w-[110px] object-contain"
                 />
               </div>
               <div>
-                <h3 className="text-lg font-black tracking-wider uppercase leading-none">
+                <h3 className="font-display text-base font-bold tracking-wide uppercase leading-none">
                   {settings.companyName || 'Raya Konstruksi Jaya'}
                 </h3>
-                <span className="text-[10px] text-blue-400 font-bold tracking-[0.2em] uppercase">{resolveDynamicText(settings.brandTagline, 'footer.brandTagline')}</span>
+                <span className="block text-[11px] text-blue-400 font-medium tracking-wider uppercase mt-1">
+                  {resolveDynamicText(settings.brandTagline, 'footer.brandTagline')}
+                </span>
               </div>
             </div>
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
+
+            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
               {t('footer.companyDesc')}
             </p>
-            <div className="pt-2 flex items-center gap-2.5">
+
+            <div className="flex items-center gap-2">
               <a
                 href={`https://wa.me/${(settings.whatsappNumber || '6281234567890').replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Resmi"
-                className="h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-500/10 text-slate-400 hover:text-emerald-400 flex items-center justify-center transition-all shadow-sm"
-                title="WhatsApp Resmi"
+                className="h-9 w-9 rounded-md bg-white/5 border border-white/10 hover:border-emerald-500/60 hover:text-emerald-400 text-slate-300 flex items-center justify-center transition-colors"
+                title="WhatsApp"
               >
                 <FiPhone size={15} />
               </a>
@@ -84,8 +78,8 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Resmi"
-                className="h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-pink-500/50 hover:bg-pink-500/10 text-slate-400 hover:text-pink-400 flex items-center justify-center transition-all shadow-sm"
-                title="Instagram Resmi"
+                className="h-9 w-9 rounded-md bg-white/5 border border-white/10 hover:border-pink-400/60 hover:text-pink-400 text-slate-300 flex items-center justify-center transition-colors"
+                title="Instagram"
               >
                 <FaInstagram size={15} />
               </a>
@@ -94,8 +88,8 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok Resmi"
-                className="h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-400/50 hover:bg-neutral-900 text-slate-400 hover:text-white flex items-center justify-center transition-all shadow-sm"
-                title="TikTok Resmi"
+                className="h-9 w-9 rounded-md bg-white/5 border border-white/10 hover:border-white/40 hover:text-white text-slate-300 flex items-center justify-center transition-colors"
+                title="TikTok"
               >
                 <FaTiktok size={14} />
               </a>
@@ -110,41 +104,51 @@ const Footer = () => {
                   }));
                 }}
                 aria-label="Email Resmi"
-                className="h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 hover:bg-blue-500/10 text-slate-400 hover:text-blue-400 flex items-center justify-center transition-all shadow-sm cursor-pointer"
-                title="Email Resmi (Buka Opsi Email / Gmail)"
+                className="h-9 w-9 rounded-md bg-white/5 border border-white/10 hover:border-blue-400/60 hover:text-blue-400 text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
+                title="Email"
               >
                 <FiMail size={15} />
               </button>
             </div>
           </div>
 
-          {/* Column 2: Navigation Links (2 cols) */}
+          {/* Column 2: Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-white">{t('footer.quickLinks')}</h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400 font-medium">
-              <li><a href="#about" className="hover:text-blue-400 transition-colors">{t('nav.about')}</a></li>
-              <li><a href="#services" className="hover:text-blue-400 transition-colors">{t('nav.services')}</a></li>
-              <li><a href="#projects" className="hover:text-blue-400 transition-colors">{t('nav.projects')}</a></li>
-              <li><a href="#contact" className="hover:text-blue-400 transition-colors">{t('nav.contact')}</a></li>
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
+              {t('footer.quickLinks')}
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-400">
+              <li><a href="#about" className="hover:text-white transition-colors">{t('nav.about')}</a></li>
+              <li><a href="#services" className="hover:text-white transition-colors">{t('nav.services')}</a></li>
+              <li><a href="#projects" className="hover:text-white transition-colors">{t('nav.projects')}</a></li>
+              <li><a href="#clients" className="hover:text-white transition-colors">{t('nav.about.clients')}</a></li>
+              <li><a href="#contact" className="hover:text-white transition-colors">{t('nav.contact')}</a></li>
             </ul>
           </div>
 
-          {/* Column 3: Contact & Operational Details (3 cols) */}
+          {/* Column 3: Office & Contact */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-white">{t('footer.ourOffice')}</h4>
-            <ul className="space-y-3.5 text-xs sm:text-sm text-slate-400">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
+              {t('footer.ourOffice')}
+            </h4>
+            <ul className="space-y-3.5 text-sm text-slate-400">
               <li className="flex items-start gap-3">
-                <FiMapPin className="text-blue-400 mt-1 flex-shrink-0" size={16} />
+                <FiMapPin className="text-blue-400 mt-1 flex-shrink-0" size={15} />
                 <span className="leading-relaxed">{settings.companyAddress || 'Surakarta, Jawa Tengah, Indonesia'}</span>
               </li>
               <li className="flex items-center gap-3">
-                <FiPhone className="text-blue-400 flex-shrink-0" size={16} />
-                <a href={`https://wa.me/${(settings.whatsappNumber || '6281234567890').replace(/\D/g, '')}`} target="_blank" rel="noreferrer" className="hover:text-blue-400 transition-colors">
+                <FiPhone className="text-blue-400 flex-shrink-0" size={15} />
+                <a
+                  href={`https://wa.me/${(settings.whatsappNumber || '6281234567890').replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white transition-colors"
+                >
                   +{settings.whatsappNumber || '6281234567890'}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <FiMail className="text-blue-400 flex-shrink-0" size={16} />
+                <FiMail className="text-blue-400 flex-shrink-0" size={15} />
                 <button
                   type="button"
                   onClick={() => {
@@ -155,46 +159,47 @@ const Footer = () => {
                       }
                     }));
                   }}
-                  className="hover:text-blue-400 transition-colors truncate text-left cursor-pointer"
-                  title="Klik untuk membuka email / Gmail"
+                  className="hover:text-white transition-colors truncate text-left cursor-pointer"
                 >
                   {settings.emailAddress || 'contact@rayakonstruksi.com'}
                 </button>
               </li>
-              <li className="flex items-center gap-3 pt-1 border-t border-slate-900 text-slate-400 text-xs">
-                <FiClock className="text-blue-400 flex-shrink-0" size={15} />
+              <li className="flex items-center gap-3 pt-2 border-t border-white/5 text-slate-400 text-xs">
+                <FiClock className="text-blue-400 flex-shrink-0" size={14} />
                 <span>{lang === 'EN' ? 'Mon - Sat: 08:00 - 17:00 WIB' : 'Senin - Sabtu: 08:00 - 17:00 WIB'}</span>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Interactive Google Maps Embed (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-white">{t('footer.mapTitle')}</h4>
-            <div className="w-full h-44 rounded-xl overflow-hidden border border-slate-800 shadow-lg relative bg-slate-900 group">
+          {/* Column 4: Map */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300">
+              {t('footer.mapTitle')}
+            </h4>
+            <div className="w-full h-44 rounded-lg overflow-hidden border border-white/10 relative bg-slate-900">
               <iframe
                 title="Office Location Map"
-                src={settings.mapsEmbedUrl || "https://maps.google.com/maps?q=-7.5017637,111.0782002+(Raya+Konstruksi)&t=&z=16&ie=UTF8&iwloc=&output=embed"}
-                className="w-full h-full border-0 filter contrast-[1.05] opacity-90 group-hover:opacity-100 transition-opacity"
+                src={settings.mapsEmbedUrl || 'https://maps.google.com/maps?q=-7.5017637,111.0782002+(Raya+Konstruksi+Jaya)&t=&z=16&ie=UTF8&iwloc=&output=embed'}
+                className="w-full h-full border-0 opacity-90 hover:opacity-100 transition-opacity"
                 loading="lazy"
-              ></iframe>
+              />
               <a
-                href={settings.mapsUrl || "https://maps.app.goo.gl/RZbeLE6SmbqKgyN78"}
+                href={settings.mapsUrl || 'https://maps.app.goo.gl/RZbeLE6SmbqKgyN78'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-2 right-2 bg-slate-950/90 hover:bg-blue-600 text-[10px] font-bold text-white px-2.5 py-1 rounded-md border border-slate-700 transition-colors shadow"
+                className="absolute bottom-2 right-2 inline-flex items-center gap-1 bg-slate-950/90 hover:bg-blue-600 text-[11px] font-semibold text-white px-2.5 py-1 rounded border border-white/15 transition-colors"
               >
-                {t('footer.openMaps')}
+                <span>{t('footer.openMaps')}</span>
+                <FiArrowUpRight size={12} />
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* Copyright Row */}
-        <div className="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        {/* Bottom Copyright */}
+        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
           <span>&copy; {new Date().getFullYear()} {settings.companyName || 'Raya Konstruksi Jaya'}. {t('footer.rights')}</span>
-          <span className="uppercase tracking-widest text-[10px] text-slate-400">{settings.companyAddress || 'Surakarta, Indonesia'}</span>
+          <span className="text-slate-400">{settings.companyAddress || 'Surakarta, Indonesia'}</span>
         </div>
       </div>
     </footer>

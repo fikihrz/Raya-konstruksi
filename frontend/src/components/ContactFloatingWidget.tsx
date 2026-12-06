@@ -40,7 +40,7 @@ const ContactFloatingWidget = () => {
 
   const whatsappNum = settings.whatsappNumber || '6281234567890';
   const cleanWa = whatsappNum.replace(/\D/g, '');
-  const waUrl = `https://wa.me/${cleanWa}?text=Halo%20Raya%20Konstruksi,%20saya%20ingin%20konsultasi%20mengenai%20proyek%20konstruksi.`;
+  const waUrl = `https://wa.me/${cleanWa}?text=Halo%20Raya%20Konstruksi%20Jaya,%20saya%20ingin%20konsultasi%20mengenai%20proyek%20konstruksi.`;
 
   return (
     <div className="fixed right-5 sm:right-7 bottom-7 sm:bottom-8 z-50 flex flex-col items-end gap-3 select-none">

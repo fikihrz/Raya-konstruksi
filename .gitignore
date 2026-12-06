@@ -6,14 +6,20 @@ vendor/
 dist/
 build/
 
-# Environment & secrets
+# Environment & secrets (keep .env.example only)
 .env
-.env.local
-.env.*.local
-.env.production
+.env.*
+!.env.example
 *.pem
 *.key
 *.cert
+*.p12
+*.pfx
+*.secret
+
+# Uploaded user files & local data
+uploads/
+backend/uploads/
 
 # Logs
 *.log
@@ -26,19 +32,20 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+*.bak
+*.tmp
 
 # Cache & Vercel
 .vite/
 .vercel/
+.vercel
 *.tsbuildinfo
 
 # Temporary & Test Scripts
+test-*.js
 *-test.js
 *-sync.js
 sync-*.js
 verify-*.js
 disable-*.js
 scratch/
-
-.vercel
-.env*

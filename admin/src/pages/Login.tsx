@@ -129,7 +129,7 @@ const Login = () => {
         {/* Header */}
         <div className="flex flex-col items-center mb-7 sm:mb-8">
           <div className="w-16 h-16 flex items-center justify-center mb-3">
-            <img src="/Profil.png" alt="Raya Konstruksi Logo" className="w-full h-full object-contain drop-shadow" />
+            <img src="/Profil.png" alt="Raya Konstruksi Jaya Logo" className="w-full h-full object-contain drop-shadow" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Raya<span className="text-blue-400">.</span> Workspace

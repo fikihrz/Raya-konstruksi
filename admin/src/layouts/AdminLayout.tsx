@@ -114,7 +114,7 @@ const AdminLayout = () => {
             {!collapsedView && (
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-slate-900 tracking-tight leading-none truncate">
-                  Raya Konstruksi<span className="text-blue-600">.</span>
+                  Raya Konstruksi Jaya<span className="text-blue-600">.</span>
                 </h2>
                 <p className="text-[11px] text-blue-600 font-semibold mt-0.5 truncate">Corporate CMS</p>
               </div>

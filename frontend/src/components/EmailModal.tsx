@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiX } from 'react-icons/fi';
+import { FiX, FiMail } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
 
 interface EmailModalProps {
@@ -19,7 +19,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
   emailAddress,
   companyName = 'Raya Konstruksi Jaya',
   defaultSubject = 'Konsultasi Rencana Proyek',
-  defaultBody = 'Halo Tim Raya Konstruksi,\n\nSaya ingin berkonsultasi mengenai rencana proyek saya.\nMohon informasi lebih lanjut mengenai tahapan, estimasi biaya, dan jadwal pengerjaan.\n\nTerima kasih.',
+  defaultBody = 'Halo Tim Raya Konstruksi Jaya,\n\nSaya ingin berkonsultasi mengenai rencana proyek saya.\nMohon informasi lebih lanjut mengenai tahapan, estimasi biaya, dan jadwal pengerjaan.\n\nTerima kasih.',
   popupImage
 }) => {
   const { lang } = useLanguage();
@@ -39,59 +39,56 @@ export const EmailModal: React.FC<EmailModalProps> = ({
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6">
-        {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+          className="fixed inset-0 bg-slate-950/65 backdrop-blur-xs"
         />
 
-        {/* Horizontal Split Popup (Matching Reference) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 16 }}
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 16 }}
-          transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
+          exit={{ opacity: 0, scale: 0.96, y: 12 }}
+          transition={{ duration: 0.2 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-[660px] bg-[#F7F7F7] rounded-3xl shadow-2xl z-10 overflow-hidden grid grid-cols-1 md:grid-cols-2"
+          className="relative w-full max-w-[660px] bg-white rounded-2xl shadow-2xl z-10 overflow-hidden grid grid-cols-1 md:grid-cols-2"
         >
-          {/* Close Button (Top-Right Corner) */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-black/25 hover:bg-black/45 backdrop-blur-xs text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-md bg-slate-950/45 hover:bg-slate-950/75 text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label={lang === 'EN' ? 'Close' : 'Tutup'}
           >
             <FiX size={16} />
           </button>
 
-          {/* Left Side: Heading + Short Description + Single CTA Button */}
-          <div className="flex flex-col items-center justify-center text-center px-8 py-10 sm:py-12 order-2 md:order-1">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-blue-600 mb-1.5">
+          <div className="flex flex-col items-start justify-center text-left px-7 sm:px-8 py-9 order-2 md:order-1 space-y-4">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
               {companyName}
             </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight uppercase">
-              {lang === 'EN' ? 'GET IN TOUCH' : 'HUBUNGI KAMI'}
+            <h3 className="font-display text-2xl font-bold text-slate-950 tracking-tight">
+              {lang === 'EN' ? 'Send an Inquiry' : 'Kirim Email Penawaran'}
             </h3>
-            <p className="text-sm text-slate-600 mt-2.5 leading-relaxed max-w-[240px]">
+            <p className="text-sm text-slate-600 leading-relaxed">
               {lang === 'EN'
-                ? `Discuss your construction project directly with our team.`
-                : `Konsultasikan proyek konstruksi Anda langsung bersama tim kami.`}
+                ? 'Discuss project drawings, scope, and schedule directly with our estimator team.'
+                : 'Diskusikan kebutuhan gambar kerja, estimasi biaya, dan jadwal proyek langsung bersama tim kami.'}
             </p>
+            <p className="text-xs font-mono text-slate-500 break-all">{cleanEmail}</p>
 
             <button
               type="button"
               onClick={handleSendEmail}
-              className="mt-6 px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all cursor-pointer active:scale-95 shadow-md shadow-blue-600/25"
+              className="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-md bg-blue-700 hover:bg-blue-600 text-white font-semibold text-sm transition-colors cursor-pointer"
             >
-              {lang === 'EN' ? 'Send Email' : 'Kirim Email'}
+              <FiMail size={15} />
+              <span>{lang === 'EN' ? 'Open Gmail Compose' : 'Buka Gmail'}</span>
             </button>
           </div>
 
-          {/* Right Side: Full-Bleed Image (Editable from Admin) */}
-          <div className="relative h-52 md:h-auto md:min-h-[310px] w-full overflow-hidden bg-neutral-200 order-1 md:order-2">
+          <div className="relative h-48 md:h-auto md:min-h-[310px] w-full overflow-hidden bg-slate-200 order-1 md:order-2">
             <img
               src={imgSrc}
               alt={companyName}

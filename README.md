@@ -1,33 +1,28 @@
-# Raya Konstruksi Jaya - Enterprise Construction Platform
+# Raya Konstruksi Jaya
 
-Selamat datang di repository sistem perusahaan jasa konstruksi "Raya Konstruksi Jaya". 
-Proyek ini dibangun menggunakan **Clean Architecture** dan standar profesional yang terdiri dari 3 service utama:
+Repository website company profile dan panel admin untuk PT Raya Konstruksi Jaya. Proyek ini terdiri dari tiga bagian:
 
-1. \`frontend/\` : Landing Page website menggunakan React, Vite, Tailwind CSS, Framer Motion.
-2. \`admin/\` : Dashboard Admin panel menggunakan React, Vite, Tailwind CSS.
-3. \`backend/\` : REST API menggunakan Laravel 12.
+1. `frontend/`: Website utama menggunakan React, TypeScript, Vite, Tailwind CSS, dan Framer Motion.
+2. `admin/`: Panel admin untuk mengelola proyek, layanan, klien, ulasan, dan pengaturan website menggunakan React, TypeScript, Vite, Tailwind CSS, dan Chart.js.
+3. `backend/`: REST API menggunakan Node.js, Express, MongoDB (Mongoose), dan autentikasi JWT.
 
-## Fitur Utama
+## Fitur
 
-- **Public Landing Page**: Responsif, animasi (Framer Motion), dan interaktif.
-- **Admin Dashboard**: Manajemen CRUD lengkap (Layanan, Project, Testimoni, Blog, dll) dengan Chart.js.
-- **Backend API**: Secure REST API, Eloquent ORM, Sanctum auth.
+- Halaman company profile dwibahasa (Indonesia & Inggris) dengan katalog proyek dan filter kategori.
+- Carousel ulasan klien serta formulir pengiriman ulasan.
+- Dashboard admin untuk mengelola konten website, foto profil ulasan, hak akses admin, dan grafik kunjungan.
 
-## Prasyarat (Requirements)
-- PHP >= 8.2 & Composer (Untuk Backend)
-- Node.js >= 20.x & NPM/Yarn (Untuk Frontend & Admin)
-- MySQL/MariaDB
+## Prasyarat
 
-## Panduan Instalasi
-Silakan baca panduan lengkap di file [INSTALL.md](./INSTALL.md).
+- Node.js >= 20.x dan npm
+- MongoDB (local atau MongoDB Atlas)
 
 ## Struktur Repositori
-\`\`\`
+
+```
 construction-company/
-├── backend/            # Laravel REST API (Models, Controllers, Migrations)
-├── frontend/           # React + Tailwind Landing Page
-├── admin/              # React + Tailwind Dashboard Admin
-├── generate_*.js       # Script generator (Boilerplate Scaffolders)
-├── README.md           # Info Proyek
-└── INSTALL.md          # Panduan Instalasi Lengkap
-\`\`\`
+├── admin/              # React + Vite + Tailwind Admin Panel
+├── backend/            # Node.js + Express + MongoDB REST API
+├── frontend/           # React + Vite + Tailwind Landing Page
+└── README.md
+```

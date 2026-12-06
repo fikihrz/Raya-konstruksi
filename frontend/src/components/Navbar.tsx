@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
-import { FiChevronDown, FiSearch, FiMenu, FiX, FiCheck } from 'react-icons/fi';
+import { FiChevronDown, FiSearch, FiMenu, FiX } from 'react-icons/fi';
 import { useLanguage } from '../context/LanguageContext';
 
 const API = window.location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://backend-three-beta-90.vercel.app';
@@ -11,13 +11,9 @@ const Navbar = () => {
   const [searchActive, setSearchActive] = useState(false);
   const [searchVal, setSearchVal] = useState('');
   const [companyName, setCompanyName] = useState('Raya Konstruksi Jaya');
-
-  // Dropdown States
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
   const { lang, setLang, t } = useLanguage();
-
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -32,17 +28,15 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 30);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setActiveDropdown(null);
-        setLangDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -52,8 +46,7 @@ const Navbar = () => {
   const handleNavClick = (id: string, category?: string) => {
     setActiveDropdown(null);
     setMobileMenuOpen(false);
-    setLangDropdownOpen(false);
-    
+
     if (category !== undefined) {
       window.dispatchEvent(new CustomEvent('project-filter', { detail: category }));
     }
@@ -75,7 +68,7 @@ const Navbar = () => {
     const target = query.toLowerCase();
     if (target.includes('layanan') || target.includes('service') || target.includes('desain') || target.includes('bangun')) {
       handleNavClick('services');
-    } else if (target.includes('tentang') || target.includes('about') || target.includes('profil') || target.includes('visi') || target.includes('misi')) {
+    } else if (target.includes('tentang') || target.includes('about') || target.includes('profil')) {
       handleNavClick('about');
     } else if (target.includes('unggul') || target.includes('why') || target.includes('keunggulan')) {
       handleNavClick('why-us');
@@ -84,7 +77,6 @@ const Navbar = () => {
     } else if (target.includes('kontak') || target.includes('wa') || target.includes('contact') || target.includes('telepon') || target.includes('email')) {
       handleNavClick('contact');
     } else {
-      // Broadcast search event to filter projects live on Home page
       window.dispatchEvent(new CustomEvent('site-search', { detail: query }));
       handleNavClick('projects');
     }
@@ -94,78 +86,78 @@ const Navbar = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Thin Blue Line */}
-      <div className={`h-[3px] w-full transition-opacity duration-300 ${isScrolled ? 'opacity-100' : 'opacity-80'} bg-gradient-to-r from-blue-600 via-blue-400 to-blue-500`} />
+      {/* Subtle 2px corporate hairline */}
+      <div className="h-[2px] w-full bg-blue-600" />
 
-      {/* Main Navbar Bar */}
       <nav
         ref={navRef}
         className={`w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-black/90 backdrop-blur-md shadow-2xl border-b border-white/10'
-            : 'bg-transparent border-b border-transparent'
+            ? 'bg-[#0B1120]/90 backdrop-blur-md shadow-lg shadow-slate-950/20'
+            : 'bg-transparent'
         }`}
       >
-        <div className="w-full flex items-stretch justify-between h-16 sm:h-20">
-          
-          {/* Left: Blue Brand Badge */}
-          <div className="flex items-stretch ml-4 sm:ml-8 lg:ml-12">
-            <Link
-              to="/"
-              className="flex items-center gap-3 bg-blue-600 hover:bg-blue-500 px-5 sm:px-7 transition-colors self-stretch shadow-md select-none"
-            >
-              <div className="h-10 sm:h-12 w-auto flex items-center justify-center flex-shrink-0">
-                <img
-                  src="/Profil.png"
-                  alt="Raya Konstruksi Jaya Logo"
-                  className="h-full w-auto max-w-[120px] object-contain drop-shadow"
-                />
-              </div>
-              <span className="hidden sm:inline text-base sm:text-lg lg:text-xl font-bold text-white tracking-wide uppercase leading-tight">
-                {companyName}
-              </span>
-            </Link>
-          </div>
+        <div className="max-w-7xl mx-auto flex items-stretch justify-between h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8">
+          {/* Left: Architectural Blue Brand Block */}
+          <Link
+            to="/"
+            className="flex items-center gap-3 bg-blue-700 hover:bg-blue-600 px-4 sm:px-6 transition-colors self-stretch select-none"
+          >
+            <div className="h-9 sm:h-10 w-auto flex items-center justify-center flex-shrink-0">
+              <img
+                src="/Profil.png"
+                alt="Raya Konstruksi Jaya Logo"
+                className="h-full w-auto max-w-[110px] object-contain"
+              />
+            </div>
+            <span className="hidden sm:inline font-display text-sm sm:text-base lg:text-[17px] font-bold text-white tracking-wide uppercase leading-none">
+              {companyName}
+            </span>
+          </Link>
 
-          {/* Center / Right: Clickable Navigation Links with Functional Dropdowns */}
-          <div className="hidden lg:flex items-center space-x-7 mr-6 sm:mr-10 lg:mr-14 text-sm font-normal text-white uppercase tracking-wider">
-            
-            {/* 1. Tentang Kami Dropdown */}
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-200 tracking-wide">
+            {/* About Dropdown */}
             <div
               className="relative py-2"
               onMouseEnter={() => setActiveDropdown('about')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
+                type="button"
                 onClick={() => handleNavClick('about')}
-                className={`flex items-center gap-1.5 transition-colors cursor-pointer focus:outline-none ${activeDropdown === 'about' ? 'text-blue-400' : 'hover:text-blue-400'}`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer ${
+                  activeDropdown === 'about' ? 'text-white' : 'hover:text-white'
+                }`}
               >
                 <span>{t('nav.about')}</span>
                 <FiChevronDown
-                  size={14}
-                  className={`transition-transform duration-200 ${activeDropdown === 'about' ? 'rotate-180 text-blue-400' : 'text-white/70'}`}
+                  size={13}
+                  className={`transition-transform duration-200 ${activeDropdown === 'about' ? 'rotate-180 text-blue-400' : 'text-slate-400'}`}
                 />
               </button>
 
-              {/* Breakdown Menu for Tentang Kami */}
               {activeDropdown === 'about' && (
-                <div className="absolute top-full left-0 pt-2 w-52 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl py-2 overflow-hidden">
+                <div className="absolute top-full left-0 pt-2.5 w-52 z-50">
+                  <div className="bg-[#0F172A] border border-white/10 rounded-lg shadow-2xl py-1.5 overflow-hidden">
                     <button
+                      type="button"
                       onClick={() => handleNavClick('about')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer"
                     >
                       {t('nav.about.profile')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleNavClick('why-us')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer border-t border-slate-800"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer border-t border-white/5"
                     >
                       {t('nav.about.whyUs')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleNavClick('clients')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer border-t border-slate-800"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer border-t border-white/5"
                     >
                       {t('nav.about.clients')}
                     </button>
@@ -174,48 +166,54 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* 2. Layanan Dropdown */}
+            {/* Services Dropdown */}
             <div
               className="relative py-2"
               onMouseEnter={() => setActiveDropdown('services')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
+                type="button"
                 onClick={() => handleNavClick('services')}
-                className={`flex items-center gap-1.5 transition-colors cursor-pointer focus:outline-none ${activeDropdown === 'services' ? 'text-blue-400' : 'hover:text-blue-400'}`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer ${
+                  activeDropdown === 'services' ? 'text-white' : 'hover:text-white'
+                }`}
               >
                 <span>{t('nav.services')}</span>
                 <FiChevronDown
-                  size={14}
-                  className={`transition-transform duration-200 ${activeDropdown === 'services' ? 'rotate-180 text-blue-400' : 'text-white/70'}`}
+                  size={13}
+                  className={`transition-transform duration-200 ${activeDropdown === 'services' ? 'rotate-180 text-blue-400' : 'text-slate-400'}`}
                 />
               </button>
 
-              {/* Breakdown Menu for Layanan */}
               {activeDropdown === 'services' && (
-                <div className="absolute top-full left-0 pt-2 w-56 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl py-2 overflow-hidden">
+                <div className="absolute top-full left-0 pt-2.5 w-56 z-50">
+                  <div className="bg-[#0F172A] border border-white/10 rounded-lg shadow-2xl py-1.5 overflow-hidden">
                     <button
+                      type="button"
                       onClick={() => handleNavClick('services')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer"
                     >
                       {t('nav.services.residential')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleNavClick('services')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer border-t border-white/5"
                     >
                       {t('nav.services.commercial')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleNavClick('services')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer border-t border-white/5"
                     >
                       {t('nav.services.infrastructure')}
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleNavClick('services')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer border-t border-white/5"
                     >
                       {t('nav.services.fabrication')}
                     </button>
@@ -224,215 +222,204 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* 3. Proyek Dropdown */}
+            {/* Projects Dropdown */}
             <div
               className="relative py-2"
               onMouseEnter={() => setActiveDropdown('projects')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
+                type="button"
                 onClick={() => handleNavClick('projects')}
-                className={`flex items-center gap-1.5 transition-colors cursor-pointer focus:outline-none ${activeDropdown === 'projects' ? 'text-blue-400' : 'hover:text-blue-400'}`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer ${
+                  activeDropdown === 'projects' ? 'text-white' : 'hover:text-white'
+                }`}
               >
                 <span>{t('nav.projects')}</span>
                 <FiChevronDown
-                  size={14}
-                  className={`transition-transform duration-200 ${activeDropdown === 'projects' ? 'rotate-180 text-blue-400' : 'text-white/70'}`}
+                  size={13}
+                  className={`transition-transform duration-200 ${activeDropdown === 'projects' ? 'rotate-180 text-blue-400' : 'text-slate-400'}`}
                 />
               </button>
 
-              {/* Breakdown Menu for Proyek */}
               {activeDropdown === 'projects' && (
-                <div className="absolute top-full left-0 pt-2 w-52 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl py-2 overflow-hidden">
-                    <button
-                      onClick={() => handleNavClick('projects', 'All')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
-                    >
-                      {t('nav.projects.all')}
-                    </button>
-                    <button
-                      onClick={() => handleNavClick('projects', 'Residential')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
-                    >
-                      {t('nav.projects.residential')}
-                    </button>
-                    <button
-                      onClick={() => handleNavClick('projects', 'Commercial')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
-                    >
-                      {t('nav.projects.commercial')}
-                    </button>
-                    <button
-                      onClick={() => handleNavClick('projects', 'Industrial')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
-                    >
-                      {t('nav.projects.industrial')}
-                    </button>
-                    <button
-                      onClick={() => handleNavClick('projects', 'Infrastructure')}
-                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-blue-600/30 transition-colors block cursor-pointer"
-                    >
-                      {t('nav.projects.infrastructure')}
-                    </button>
+                <div className="absolute top-full left-0 pt-2.5 w-52 z-50">
+                  <div className="bg-[#0F172A] border border-white/10 rounded-lg shadow-2xl py-1.5 overflow-hidden">
+                    {[
+                      { cat: 'All', label: t('nav.projects.all') },
+                      { cat: 'Residential', label: t('nav.projects.residential') },
+                      { cat: 'Commercial', label: t('nav.projects.commercial') },
+                      { cat: 'Industrial', label: t('nav.projects.industrial') },
+                      { cat: 'Infrastructure', label: t('nav.projects.infrastructure') }
+                    ].map((item, i) => (
+                      <button
+                        key={item.cat}
+                        type="button"
+                        onClick={() => handleNavClick('projects', item.cat)}
+                        className={`w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-white/5 transition-colors block cursor-pointer ${
+                          i > 0 ? 'border-t border-white/5' : ''
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* 4. Keunggulan Link */}
+            {/* Strengths Link */}
             <button
+              type="button"
               onClick={() => handleNavClick('why-us')}
-              className="hover:text-blue-400 transition-colors py-2 cursor-pointer focus:outline-none uppercase"
+              className="hover:text-white transition-colors py-2 cursor-pointer"
             >
               {t('nav.whyUs')}
             </button>
 
-            {/* Vertical Separator */}
-            <div className="h-6 w-[1px] bg-white/20" />
+            <div className="h-4 w-[1px] bg-white/15" />
 
-            {/* Language Switcher with Clickable Dropdown Menu */}
-            <div className="relative">
+            {/* Clean Typographic Language Toggle (ID | EN) */}
+            <div className="inline-flex items-center rounded-md border border-white/15 bg-white/5 p-0.5 text-[11px] font-semibold">
               <button
-                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-blue-400 hover:text-white transition-all cursor-pointer focus:outline-none border border-white/10 text-xs font-bold"
-                title="Pilih Bahasa / Switch Language"
-                aria-label="Pilih Bahasa"
+                type="button"
+                onClick={() => setLang('ID')}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                  lang === 'ID' ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white'
+                }`}
               >
-                <span>{lang}</span>
-                <FiChevronDown size={13} className={`transition-transform duration-200 ${langDropdownOpen ? 'rotate-180' : ''}`} />
+                ID
               </button>
-
-              {langDropdownOpen && (
-                <div className="absolute top-full right-0 mt-2 w-36 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-1 z-50 animate-in fade-in slide-in-from-top-1">
-                  <button
-                    onClick={() => {
-                      setLang('ID');
-                      setLangDropdownOpen(false);
-                    }}
-                    className={`w-full px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors ${lang === 'ID' ? 'text-blue-400 font-bold bg-blue-900/30' : 'text-slate-300 hover:bg-slate-800'}`}
-                  >
-                    <span>🇮🇩 Indonesia</span>
-                    {lang === 'ID' && <FiCheck size={14} />}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setLang('EN');
-                      setLangDropdownOpen(false);
-                    }}
-                    className={`w-full px-3.5 py-2 text-xs flex items-center justify-between cursor-pointer transition-colors ${lang === 'EN' ? 'text-blue-400 font-bold bg-blue-900/30' : 'text-slate-300 hover:bg-slate-800'}`}
-                  >
-                    <span>🇬🇧 English</span>
-                    {lang === 'EN' && <FiCheck size={14} />}
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={() => setLang('EN')}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                  lang === 'EN' ? 'bg-white text-slate-950' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
             </div>
 
-            {/* Search Icon / Input */}
+            {/* Search */}
             {searchActive ? (
-              <form onSubmit={handleSearchSubmit} className="flex items-center bg-slate-900 border border-blue-500 rounded-full px-3 py-1">
+              <form onSubmit={handleSearchSubmit} className="flex items-center bg-slate-900/95 border border-white/20 rounded-md px-2.5 py-1">
                 <input
                   type="text"
                   value={searchVal}
                   onChange={(e) => setSearchVal(e.target.value)}
                   placeholder={t('nav.searchPlaceholder')}
                   autoFocus
-                  className="bg-transparent text-white text-xs w-28 sm:w-36 focus:outline-none placeholder-slate-400"
+                  className="bg-transparent text-white text-xs w-32 focus:outline-none placeholder-slate-400"
                 />
-                <button type="submit" aria-label="Submit pencarian" className="text-blue-400 hover:text-white p-1 cursor-pointer">
+                <button type="submit" aria-label="Cari" className="text-blue-400 hover:text-white p-1 cursor-pointer">
                   <FiSearch size={14} />
                 </button>
-                <button type="button" onClick={() => setSearchActive(false)} aria-label="Tutup pencarian" className="text-slate-400 hover:text-white p-1 cursor-pointer">
+                <button type="button" onClick={() => setSearchActive(false)} aria-label="Tutup" className="text-slate-400 hover:text-white p-1 cursor-pointer">
                   <FiX size={14} />
                 </button>
               </form>
             ) : (
               <button
+                type="button"
                 onClick={() => setSearchActive(true)}
-                className="text-blue-400 hover:text-white transition-colors p-2 cursor-pointer focus:outline-none"
+                className="text-slate-300 hover:text-white transition-colors p-1.5 cursor-pointer"
                 aria-label="Cari"
-                title="Pencarian Cepat"
+                title="Cari Proyek"
               >
-                <FiSearch size={18} />
+                <FiSearch size={17} />
               </button>
             )}
 
-            {/* CTA Button: Kontak */}
+            {/* Primary Contact CTA */}
             <button
+              type="button"
               onClick={() => handleNavClick('contact')}
-              className="px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs tracking-widest uppercase font-bold shadow-lg shadow-blue-600/35 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               {t('nav.contact')}
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center lg:hidden px-4">
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <div className="inline-flex items-center rounded-md border border-white/15 bg-white/5 p-0.5 text-[11px] font-semibold">
+              <button
+                type="button"
+                onClick={() => setLang('ID')}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                  lang === 'ID' ? 'bg-white text-slate-950' : 'text-slate-300'
+                }`}
+              >
+                ID
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('EN')}
+                className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                  lang === 'EN' ? 'bg-white text-slate-950' : 'text-slate-300'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-white hover:text-blue-400 transition-colors p-2 cursor-pointer"
               aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <FiX size={26} /> : <FiMenu size={26} />}
+              {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-slate-950/98 border-t border-white/10 px-6 py-5 space-y-4 text-base font-normal text-white uppercase tracking-wider">
-            {/* Mobile Nav Links */}
-            <div className="space-y-1">
+          <div className="lg:hidden bg-[#0B1120] border-t border-white/10 px-5 py-5 space-y-4 text-sm font-medium text-white shadow-2xl">
+            <div className="divide-y divide-white/5">
               <button
+                type="button"
                 onClick={() => handleNavClick('about')}
-                className="w-full text-left py-2 hover:text-blue-400 transition-colors cursor-pointer block"
+                className="w-full text-left py-3 hover:text-blue-400 transition-colors cursor-pointer block"
               >
                 {t('nav.about')}
               </button>
               <button
+                type="button"
                 onClick={() => handleNavClick('services')}
-                className="w-full text-left py-2 hover:text-blue-400 transition-colors cursor-pointer block"
+                className="w-full text-left py-3 hover:text-blue-400 transition-colors cursor-pointer block"
               >
                 {t('nav.services')}
               </button>
               <button
+                type="button"
                 onClick={() => handleNavClick('projects')}
-                className="w-full text-left py-2 hover:text-blue-400 transition-colors cursor-pointer block"
+                className="w-full text-left py-3 hover:text-blue-400 transition-colors cursor-pointer block"
               >
                 {t('nav.projects')}
               </button>
               <button
+                type="button"
                 onClick={() => handleNavClick('why-us')}
-                className="w-full text-left py-2 hover:text-blue-400 transition-colors cursor-pointer block"
+                className="w-full text-left py-3 hover:text-blue-400 transition-colors cursor-pointer block"
               >
                 {t('nav.whyUs')}
               </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('clients')}
+                className="w-full text-left py-3 hover:text-blue-400 transition-colors cursor-pointer block"
+              >
+                {t('nav.about.clients')}
+              </button>
             </div>
 
-            {/* Mobile Language Switcher */}
-            <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-              <span className="text-xs text-slate-400 normal-case">Pilih Bahasa / Language:</span>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setLang('ID')}
-                  className={`px-3 py-1 rounded text-xs font-bold cursor-pointer transition-all ${lang === 'ID' ? 'bg-blue-600 text-white shadow' : 'bg-slate-800 text-slate-300'}`}
-                >
-                  🇮🇩 ID
-                </button>
-                <button
-                  onClick={() => setLang('EN')}
-                  className={`px-3 py-1 rounded text-xs font-bold cursor-pointer transition-all ${lang === 'EN' ? 'bg-blue-600 text-white shadow' : 'bg-slate-800 text-slate-300'}`}
-                >
-                  🇬🇧 EN
-                </button>
-              </div>
-            </div>
-
-            {/* Mobile CTA Button */}
             <button
+              type="button"
               onClick={() => handleNavClick('contact')}
-              className="block w-full py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-center uppercase tracking-widest shadow-lg shadow-blue-600/30 cursor-pointer"
+              className="block w-full py-3 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold text-center text-sm transition-colors cursor-pointer"
             >
               {t('nav.contact')}
             </button>
