@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FiBox, FiLock, FiMail, FiCheck, FiArrowLeft, FiAlertCircle, FiKey, FiShield } from 'react-icons/fi';
+import { FiCheck, FiArrowLeft, FiAlertCircle, FiEye, FiEyeOff } from 'react-icons/fi';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 const API = window.location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://backend-three-beta-90.vercel.app';
@@ -7,11 +7,11 @@ const API = window.location.hostname === 'localhost' ? 'http://localhost:3000' :
 const Login = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  // State: 'login' | 'forgot' | 'verify_pin' | 'success'
   const [view, setView] = useState<'login' | 'forgot' | 'verify_pin' | 'success'>('login');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const [resetEmail, setResetEmail] = useState('');
   const [pin, setPin] = useState('');
@@ -22,17 +22,15 @@ const Login = () => {
   const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Show message if redirected due to session invalidation
   useEffect(() => {
     const reason = searchParams.get('reason');
     if (reason === 'session_invalidated') {
-      setSessionMsg('Sesi Anda telah diakhiri karena akun ini masuk dari perangkat lain.');
+      setSessionMsg('Sesi Anda diakhiri karena akun ini masuk dari perangkat lain.');
     } else if (reason === 'session_expired') {
-      setSessionMsg('Sesi Anda telah berakhir. Silakan login kembali.');
+      setSessionMsg('Sesi Anda telah berakhir. Silakan masuk kembali.');
     }
   }, [searchParams]);
 
-  // 1. Handle Login
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -47,7 +45,7 @@ const Login = () => {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        setError(data.error || 'Email atau kata sandi salah');
+        setError(data.error || 'Email atau password salah');
         setLoading(false);
         return;
       }
@@ -61,7 +59,6 @@ const Login = () => {
     setLoading(false);
   };
 
-  // 2. Handle Minta PIN Reset
   const handleRequestPin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!resetEmail) return;
@@ -86,7 +83,6 @@ const Login = () => {
     setLoading(false);
   };
 
-  // 3. Handle Masukkan PIN & Set Password Baru
   const handleResetPasswordWithPin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -105,239 +101,288 @@ const Login = () => {
       const data = await res.json();
 
       if (data.success) {
-        setSuccessMsg('Kata sandi berhasil diperbarui! Silakan masuk dengan kata sandi baru Anda.');
+        setSuccessMsg('Password berhasil diperbarui. Silakan login kembali.');
         setView('success');
       } else {
         setError(data.error || 'Kode PIN salah atau gagal mereset');
       }
     } catch {
-      setError('Gagal memproses reset sandi');
+      setError('Gagal memproses reset password');
     }
     setLoading(false);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900 px-4 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
-      {/* Background Lighting Effects */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
-      </div>
+    <div className="min-h-screen w-full bg-[#0B1120] flex items-center justify-center p-4 sm:p-8">
+      <div className="w-full max-w-[920px] rounded-[24px] overflow-hidden shadow-[0_24px_64px_-16px_rgba(0,0,0,0.65)] bg-[#0B1736] border border-white/10 grid grid-cols-1 md:grid-cols-12 md:min-h-[550px]">
+        {/* LEFT PANEL: Full-Bleed Architectural Photo + Smooth S-Wave Divider */}
+        <div className="relative md:col-span-7 min-h-[200px] md:min-h-full bg-slate-900 overflow-hidden flex flex-col justify-between p-6 sm:p-8 md:pr-24">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+            alt="Arsitektur Modern PT Raya Konstruksi Jaya"
+            className="absolute inset-0 w-full h-full object-cover"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/galery/WhatsApp Image 2026-07-01 at 23.39.20.jpeg';
+            }}
+          />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/85 via-white/40 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent pointer-events-none" />
 
-      <div className="max-w-md w-full relative z-10 bg-slate-800/80 backdrop-blur-xl p-6 sm:p-10 rounded-2xl shadow-2xl border border-slate-700/60">
-
-        {/* Header */}
-        <div className="flex flex-col items-center mb-7 sm:mb-8">
-          <div className="w-16 h-16 flex items-center justify-center mb-3">
-            <img src="/Profil.png" alt="Raya Konstruksi Jaya Logo" className="w-full h-full object-contain drop-shadow" />
+          {/* Top-Left Brand Lockup (Pure Blue Transparent Logo, No White Box) */}
+          <div className="relative z-10 flex items-center gap-3">
+            <img
+              src="/Profil.png"
+              alt="Logo PT Raya Konstruksi Jaya"
+              className="h-10 sm:h-11 w-auto object-contain flex-shrink-0"
+            />
+            <div>
+              <p className="text-xs sm:text-sm font-extrabold tracking-wide uppercase leading-tight text-[#0A1A6E]">
+                PT Raya Konstruksi Jaya
+              </p>
+              <p className="text-[11px] font-medium text-slate-700 mt-0.5">
+                Admin Panel
+              </p>
+            </div>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Raya<span className="text-blue-400">.</span> Workspace
-          </h2>
-          <p className="text-slate-400 text-sm mt-1">
-            {view === 'login' && 'Masuk ke Content Management System'}
-            {view === 'forgot' && 'Kirim Kode Pemulihan ke Email'}
-            {view === 'verify_pin' && 'Masukkan Kode 6-Digit & Sandi Baru'}
-            {view === 'success' && 'Pemulihan Sandi Berhasil'}
-          </p>
+
+          {/* Bottom-Left Copyright (Desktop) */}
+          <div className="hidden md:block relative z-10 text-[11px] text-white/75 leading-relaxed">
+            <p>&copy; {new Date().getFullYear()} PT Raya Konstruksi Jaya</p>
+            <p className="text-white/55">Internal CMS</p>
+          </div>
+
+          {/* Smooth Organic S-Wave (Desktop) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 600"
+            preserveAspectRatio="none"
+            className="hidden md:block absolute top-0 -right-[1px] h-full w-24 lg:w-28 pointer-events-none z-20"
+          >
+            <path
+              d="M 10,0 C 26,155 110,245 92,375 C 80,465 62,535 52,600 L 120,600 L 120,0 Z"
+              fill="#0B1736"
+            />
+          </svg>
+
+          {/* Subtle Wave (Mobile) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 28"
+            preserveAspectRatio="none"
+            className="md:hidden absolute -bottom-[1px] left-0 w-full h-6 pointer-events-none z-20"
+          >
+            <path
+              d="M 0,10 C 120,32 270,-4 400,16 L 400,28 L 0,28 Z"
+              fill="#0B1736"
+            />
+          </svg>
         </div>
 
-        {sessionMsg && (
-          <div className="mb-4 p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-start gap-3 text-amber-300 text-sm">
-            <FiShield className="flex-shrink-0 mt-0.5 text-amber-400" />
-            <div>
-              <p className="font-semibold text-amber-200 text-xs uppercase tracking-wide mb-0.5">Sesi Diakhiri</p>
-              <p className="leading-relaxed">{sessionMsg}</p>
-            </div>
-          </div>
-        )}
-
-        {error && (
-          <div className="mb-6 p-3 bg-red-500/10 border border-red-500/30 rounded-lg flex items-center gap-2 text-red-400 text-sm">
-            <FiAlertCircle className="flex-shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* 1. TAMPILAN LOGIN UTAMA */}
-        {view === 'login' && (
-          <form className="space-y-5" onSubmit={handleLogin}>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Email Admin</label>
-              <div className="relative">
-                <FiMail className="absolute left-3.5 top-3.5 text-slate-400" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-900/60 border border-slate-700 rounded-lg pl-10 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-all"
-                  placeholder="admin@rayakonstruksi.com"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Kata Sandi</label>
-              <div className="relative">
-                <FiLock className="absolute left-3.5 top-3.5 text-slate-400" />
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-slate-900/60 border border-slate-700 rounded-lg pl-10 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-all"
-                  placeholder="••••••••"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between text-xs sm:text-sm pt-1">
-              <label className="flex items-center text-slate-400 cursor-pointer select-none">
-                <input type="checkbox" defaultChecked className="mr-2 rounded border-slate-700 bg-slate-800 text-blue-500 focus:ring-blue-500" />
-                Ingat saya
-              </label>
-              <button
-                type="button"
-                onClick={() => { setView('forgot'); setError(''); }}
-                className="text-blue-400 hover:text-blue-300 font-medium transition-colors"
-              >
-                Lupa sandi?
-              </button>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-blue-900/30 hover:shadow-blue-900/50 transition-all duration-200 text-sm mt-2"
-            >
-              {loading ? 'Memverifikasi...' : 'Masuk ke Dashboard'}
-            </button>
-          </form>
-        )}
-
-        {/* 2. TAMPILAN INPUT EMAIL LUPA PASSWORD */}
-        {view === 'forgot' && (
-          <div className="space-y-5">
-            <form onSubmit={handleRequestPin} className="space-y-4">
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Masukkan email Anda. Kami akan mengirimkan <strong>Kode Verifikasi 6-Digit</strong> ke email Anda.
+        {/* RIGHT PANEL: Clean Minimal Admin Login Form */}
+        <div className="md:col-span-5 bg-[#0B1736] text-white flex flex-col justify-between px-7 sm:px-9 md:pl-4 md:pr-10 py-8 sm:py-10">
+          <div className="my-auto w-full max-w-[300px] mx-auto">
+            <div className="mb-6">
+              <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight">
+                {view === 'login' && 'Login'}
+                {view === 'forgot' && 'Lupa Password'}
+                {view === 'verify_pin' && 'Reset Password'}
+                {view === 'success' && 'Berhasil'}
+              </h1>
+              <p className="text-xs text-slate-300/75 mt-1">
+                {view === 'login' && 'Masuk ke panel admin website'}
+                {view === 'forgot' && 'Masukkan email admin untuk kirim kode PIN.'}
+                {view === 'verify_pin' && 'Masukkan kode 6 digit dan password baru.'}
+                {view === 'success' && 'Password akun admin sudah diperbarui.'}
               </p>
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Email Akun Admin</label>
-                <div className="relative">
-                  <FiMail className="absolute left-3.5 top-3.5 text-slate-400" />
+            </div>
+
+            {sessionMsg && (
+              <div className="mb-4 px-3 py-2.5 bg-amber-500/15 border border-amber-400/30 rounded-xl text-amber-200 text-xs leading-relaxed">
+                {sessionMsg}
+              </div>
+            )}
+
+            {error && (
+              <div className="mb-4 px-3 py-2.5 bg-rose-500/15 border border-rose-400/30 rounded-xl flex items-center gap-2 text-rose-200 text-xs">
+                <FiAlertCircle className="flex-shrink-0" size={14} />
+                <span>{error}</span>
+              </div>
+            )}
+
+            {view === 'login' && (
+              <form className="space-y-4" onSubmit={handleLogin}>
+                <div>
+                  <label className="block text-xs text-slate-200 mb-1.5">Email</label>
                   <input
                     type="email"
                     required
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    className="w-full bg-slate-900/60 border border-slate-700 rounded-lg pl-10 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-all"
-                    placeholder="admin@rayakonstruksi.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-[#070F26] border border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400/60 focus:outline-none transition-colors"
+                    placeholder="Masukkan email admin"
                   />
                 </div>
-              </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm"
-              >
-                {loading ? 'Mengirim Kode...' : 'Kirim Kode Verifikasi'}
-              </button>
-            </form>
+                <div>
+                  <label className="block text-xs text-slate-200 mb-1.5">Password</label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full bg-[#070F26] border border-white/10 focus:border-blue-500 rounded-xl px-3.5 pr-10 py-2.5 text-sm text-white placeholder-slate-400/60 focus:outline-none transition-colors"
+                      placeholder="Masukkan password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(prev => !prev)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                      aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
+                    >
+                      {showPassword ? <FiEyeOff size={15} /> : <FiEye size={15} />}
+                    </button>
+                  </div>
 
-            <button
-              type="button"
-              onClick={() => { setView('login'); setError(''); }}
-              className="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white text-sm py-2 transition-colors"
-            >
-              <FiArrowLeft /> Kembali ke Halaman Login
-            </button>
-          </div>
-        )}
-
-        {/* 3. TAMPILAN MASUKKAN PIN & PASSWORD BARU */}
-        {view === 'verify_pin' && (
-          <div className="space-y-5">
-            <form onSubmit={handleResetPasswordWithPin} className="space-y-4">
-              <div className="bg-blue-500/10 border border-blue-500/30 p-3 rounded-lg text-blue-300 text-xs leading-relaxed">
-                Kode 6-Digit telah dikirim ke email Anda. Masukkan kode tersebut dan buat kata sandi baru di bawah ini.
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Kode PIN 6-Digit</label>
-                <div className="relative">
-                  <FiKey className="absolute left-3.5 top-3.5 text-slate-400" />
-                  <input
-                    type="text"
-                    required
-                    maxLength={6}
-                    value={pin}
-                    onChange={(e) => setPin(e.target.value)}
-                    className="w-full bg-slate-900/60 border border-slate-700 rounded-lg pl-10 pr-4 py-3 text-white font-mono tracking-widest text-center text-lg placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="123456"
-                  />
+                  <div className="flex justify-end mt-1.5">
+                    <button
+                      type="button"
+                      onClick={() => { setView('forgot'); setError(''); }}
+                      className="text-[11px] text-blue-400 hover:text-blue-300 underline underline-offset-2 transition-colors cursor-pointer"
+                    >
+                      Lupa password?
+                    </button>
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Kata Sandi Baru</label>
-                <div className="relative">
-                  <FiLock className="absolute left-3.5 top-3.5 text-slate-400" />
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full bg-slate-900/60 border border-slate-700 rounded-lg pl-10 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition-all"
-                    placeholder="Minimal 6 karakter"
-                  />
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-2.5 px-5 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition-colors cursor-pointer"
+                  >
+                    {loading ? 'Memverifikasi...' : 'Masuk Admin'}
+                  </button>
                 </div>
+
+                <div className="pt-3 text-center space-y-1.5">
+                  <p className="text-[11px] text-slate-300/65">
+                    Akses terbatas untuk administrator terdaftar.
+                  </p>
+                  <a
+                    href="https://www.rayakonstruksijaya.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block text-[11px] text-blue-400 hover:text-blue-300 underline underline-offset-2 transition-colors"
+                  >
+                    Kembali ke Website
+                  </a>
+                </div>
+              </form>
+            )}
+
+            {view === 'forgot' && (
+              <div className="space-y-4">
+                <form onSubmit={handleRequestPin} className="space-y-4">
+                  <div>
+                    <label className="block text-xs text-slate-200 mb-1.5">Email Admin</label>
+                    <input
+                      type="email"
+                      required
+                      value={resetEmail}
+                      onChange={(e) => setResetEmail(e.target.value)}
+                      className="w-full bg-[#070F26] border border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400/60 focus:outline-none transition-colors"
+                      placeholder="Masukkan email terdaftar"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-2.5 px-5 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition-colors cursor-pointer"
+                  >
+                    {loading ? 'Mengirim...' : 'Kirim Kode PIN'}
+                  </button>
+                </form>
+
+                <button
+                  type="button"
+                  onClick={() => { setView('login'); setError(''); }}
+                  className="w-full flex items-center justify-center gap-1.5 text-slate-300 hover:text-white text-xs py-1 transition-colors cursor-pointer"
+                >
+                  <FiArrowLeft size={13} /> Kembali ke Login
+                </button>
               </div>
+            )}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-green-600 hover:bg-green-500 disabled:bg-green-800 text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm"
-              >
-                {loading ? 'Menyimpan Sandi...' : 'Simpan & Reset Kata Sandi'}
-              </button>
-            </form>
+            {view === 'verify_pin' && (
+              <div className="space-y-4">
+                <form onSubmit={handleResetPasswordWithPin} className="space-y-4">
+                  <div>
+                    <label className="block text-xs text-slate-200 mb-1.5">Kode PIN 6-Digit</label>
+                    <input
+                      type="text"
+                      required
+                      maxLength={6}
+                      value={pin}
+                      onChange={(e) => setPin(e.target.value)}
+                      className="w-full bg-[#070F26] border border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-white font-mono tracking-[0.28em] text-center text-base placeholder-slate-400/50 focus:outline-none transition-colors"
+                      placeholder="000000"
+                    />
+                  </div>
 
-            <button
-              type="button"
-              onClick={() => { setView('forgot'); setError(''); }}
-              className="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-white text-sm py-2 transition-colors"
-            >
-              <FiArrowLeft /> Kirim Ulang Kode / Ganti Email
-            </button>
+                  <div>
+                    <label className="block text-xs text-slate-200 mb-1.5">Password Baru</label>
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      className="w-full bg-[#070F26] border border-white/10 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400/60 focus:outline-none transition-colors"
+                      placeholder="Minimal 6 karakter"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full py-2.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-sm transition-colors cursor-pointer"
+                  >
+                    {loading ? 'Menyimpan...' : 'Simpan Password Baru'}
+                  </button>
+                </form>
+
+                <button
+                  type="button"
+                  onClick={() => { setView('forgot'); setError(''); }}
+                  className="w-full flex items-center justify-center gap-1.5 text-slate-300 hover:text-white text-xs py-1 transition-colors cursor-pointer"
+                >
+                  <FiArrowLeft size={13} /> Kirim Ulang / Ganti Email
+                </button>
+              </div>
+            )}
+
+            {view === 'success' && (
+              <div className="text-center py-2 space-y-4">
+                <div className="w-11 h-11 bg-emerald-500/20 text-emerald-300 rounded-full flex items-center justify-center mx-auto text-lg">
+                  <FiCheck />
+                </div>
+                <p className="text-xs text-slate-200 leading-relaxed">{successMsg}</p>
+                <button
+                  type="button"
+                  onClick={() => { setView('login'); setError(''); }}
+                  className="w-full py-2.5 px-5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors cursor-pointer"
+                >
+                  Masuk Sekarang
+                </button>
+              </div>
+            )}
           </div>
-        )}
 
-        {/* 4. TAMPILAN SUKSES RESET */}
-        {view === 'success' && (
-          <div className="text-center py-4 space-y-5">
-            <div className="w-14 h-14 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto text-2xl">
-              <FiCheck />
-            </div>
-            <div>
-              <h3 className="text-white font-bold text-lg">Berhasil Direset!</h3>
-              <p className="text-slate-300 text-xs mt-2 leading-relaxed">
-                {successMsg}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => { setView('login'); setError(''); }}
-              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm"
-            >
-              Masuk Sekarang
-            </button>
+          <div className="pt-6 text-center md:text-right text-[10px] text-slate-300/55">
+            Kendala login? Hubungi Superadmin
           </div>
-        )}
-
+        </div>
       </div>
     </div>
   );
